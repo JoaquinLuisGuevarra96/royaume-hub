@@ -12,9 +12,9 @@
 
 Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after that.
 
-- T-043 playability review (top item): Director plays the current build (royaume-game 0.2.0), writes what "playable" means, and lists the gaps. Each gap becomes a ticket. See `backlog/T-043-playability-review.md`.
-- T-042 agent performance observation (medium): one log entry per session, backfill sessions since 2026-12-20, evaluate after 10 logged sessions. See `backlog/T-042-agent-performance-observation.md`.
-- After the review: rank the playability gaps and pick the top 1 to 2 as the next work.
+- T-044 inn rework v2 (top item, scoped): full inn rework with lodging economy. Rooms = capacity, 5 coins per guest per night, one night for now. MINOR bump. See `backlog/T-044-inn-rework-v2.md`. Work in `royaume-game`.
+- T-043 playability review (blocked): Director not available now. Stays in backlog.
+- T-042 agent performance observation (ongoing): one log entry per session; evaluate after 10 logged sessions.
 - Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
 
 ## Future Agenda
@@ -27,6 +27,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 ## Open Decisions
 
 - What "playable" means to the Director (to be written in T-043).
+- Rename currency from "money" to "coin" or a historically accurate term (subject to research; raised in T-044).
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Start trigger for The Great Sickness event (TBD; future distant version, D-009).
 
