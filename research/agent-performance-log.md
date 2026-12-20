@@ -76,3 +76,11 @@ Append one entry per session. Keep each entry short.
   Perf: not recorded
   Rework rounds: 0
   Notes: hospitality, public behavior, table manners, guild rules, foreign merchants, status; with sources and game hooks.
+
+- Date: 2026-12-20
+  Branch / PR: docs/inn-lodging-research (#7)
+  Tasks: research note on inn lodging prices and currency (research/inn-lodging.md)
+  Smoke: not run (docs only)
+  Perf: not recorded
+  Rework rounds: 0
+  Notes: lodging 5 coins per night placeholder; currency rename recommends "coin".
