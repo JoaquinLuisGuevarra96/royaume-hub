@@ -10,7 +10,12 @@
 
 ## Next Agenda
 
-- Agent performance observation: evaluate on 2027-01-20 (see research/agent-performance.md).
+Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after that.
+
+- T-043 playability review (top item): Director plays the current build (royaume-game 0.2.0), writes what "playable" means, and lists the gaps. Each gap becomes a ticket. See `backlog/T-043-playability-review.md`.
+- T-042 agent performance observation (medium): one log entry per session, backfill sessions since 2026-12-20, evaluate after 10 logged sessions. See `backlog/T-042-agent-performance-observation.md`.
+- After the review: rank the playability gaps and pick the top 1 to 2 as the next work.
+- Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
 
 ## Future Agenda
 
@@ -21,6 +26,7 @@
 
 ## Open Decisions
 
+- What "playable" means to the Director (to be written in T-043).
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Start trigger for The Great Sickness event (TBD; future distant version, D-009).
 
@@ -34,6 +40,8 @@
 - Sync the session-start state summary into `AGENTS.md` §1.1 and `roles/planner.md` (what: add one line pointing to docs/ORCHESTRATION.md §6.1 A1.1; why: AGENTS.md is a synced copy and role files are not edited on own initiative; benefit: the rule is seen even before ORCHESTRATION is read; cost: one sync edit; risk: low; measure: both files name A1.1).
 
 ## Recent Sessions
+
+- 2026-12-20: added T-042 (agent performance observation) and T-043 (playability review); drafted the next agenda for the next 2 to 4 sessions. Evaluation date changed to 10 logged sessions.
 
 - 2026-12-20: repo split into royaume-game, royaume-hub, royaume-wiki (T-041); Windows packaging parked far away (T-040). Smoke PASS on main before the split.
 - 2026-12-20: session-start state summary rule (docs/ORCHESTRATION.md v3.3 A1.1, session-open.sh hint, HANDOFF.md note). Smoke PASS.
