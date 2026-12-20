@@ -39,14 +39,14 @@ Rework the inn from a single town-wide level with visit income into a lodging bu
 
 ## Acceptance criteria
 
-- [ ] Inn capacity equals the number of rooms built.
-- [ ] Adding a room increases capacity and costs ROOM_COST.
-- [ ] Lodging income is earned per occupied room per night (5 coins).
-- [ ] Appeal affects passerby spawn rate or visit chance.
-- [ ] Lodging consumes ale and food from town stock.
-- [ ] Save/load preserves `inn_rooms` and migrates old `inn_level`.
-- [ ] UI shows room count, occupied rooms, appeal, and add-room cost.
-- [ ] Smoke test passes.
+- [x] Inn capacity equals the number of rooms built.
+- [x] Adding a room increases capacity and costs ROOM_COST.
+- [x] Lodging income is earned per occupied room per night (5 coins).
+- [x] Appeal affects passerby spawn rate or visit chance.
+- [x] Lodging consumes ale and food from town stock.
+- [x] Save/load preserves `inn_rooms` and migrates old `inn_level`.
+- [x] UI shows room count, occupied rooms, appeal, and add-room cost.
+- [x] Smoke test passes.
 
 ## Verify
 
