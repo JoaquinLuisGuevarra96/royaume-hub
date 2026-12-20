@@ -27,7 +27,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 ## Open Decisions
 
 - What "playable" means to the Director (to be written in T-043).
-- Rename currency from "money" to "coin" or a historically accurate term (subject to research; raised in T-044).
+- Rename currency from "money" to "coin" (research recommends "coin" as the generic term; see research/inn-lodging.md).
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Start trigger for The Great Sickness event (TBD; future distant version, D-009).
 
