@@ -10,7 +10,7 @@ Observe the performance of coding agents working on Royaume over time. Plant a b
 - Baseline metrics:
   - Smoke test: `SMOKE PASS`.
   - Performance benchmark: mean about 1.909 ms over 3 runs (perf.gd, 20 buildings, 40 passerbys, 300 iterations).
-  - Version: 0.3.0 (release-please pending).
+  - Version: 0.3.0 pending at planting; the repo split moved the game to 0.2.0 in `royaume-game`.
 - Log file: `research/agent-performance-log.md`.
 
 ## What To Record
@@ -30,9 +30,13 @@ Each session appends one entry to the log with:
 - Primary: the session agent (self-report at close).
 - Secondary: an external check (smoke and perf commands) run by the human or CI.
 
+## Backfill
+
+Sessions done between planting (2026-12-20) and the start of T-042 are added as backfill entries, built from the session history (see `TODO.md` Recent Sessions).
+
 ## Evaluation
 
-- Evaluation date: 2027-01-20 (30 days after planting).
+- Trigger: 10 sessions after the baseline have log entries, or earlier if the Director asks. No fixed date.
 - Compare later entries to the baseline.
 - Questions to answer:
   - Did smoke stay green across sessions?

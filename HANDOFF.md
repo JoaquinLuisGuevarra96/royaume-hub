@@ -16,7 +16,10 @@ At session start, give the Director a short project state summary before the age
 
 ## Next
 
-- Agent performance evaluation on 2027-01-20 (see research/agent-performance.md).
+Next agenda window: the next 2 to 4 sessions (see TODO.md).
+
+- T-043 playability review (top item): Director plays the current build (royaume-game 0.2.0), defines "playable", lists the gaps.
+- T-042 agent performance observation: one log entry per session; evaluate after 10 logged sessions (see research/agent-performance.md).
 
 ## Owner
 
