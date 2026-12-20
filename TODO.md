@@ -38,9 +38,11 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 ## Proposals
 
-- Sync the session-start state summary into `AGENTS.md` §1.1 and `roles/planner.md` (what: add one line pointing to docs/ORCHESTRATION.md §6.1 A1.1; why: AGENTS.md is a synced copy and role files are not edited on own initiative; benefit: the rule is seen even before ORCHESTRATION is read; cost: one sync edit; risk: low; measure: both files name A1.1).
+- (none open; the session-start summary sync was adopted in PR #10).
 
 ## Recent Sessions
+
+- 2026-12-20: adopted the session-start summary proposal: added one line to `AGENTS.md` §1.1 and `roles/planner.md` pointing to `docs/ORCHESTRATION.md` §6.1 A1.1 (PR #10, hold H2, left for Director merge).
 
 - 2026-12-20: T-044 inn rework v2 implemented in royaume-game (feat/inn-rework-v2, PR #1): rooms = capacity, lodging 5 coins/night, appeal, save/load migration, UI, smoke PASS.
 
