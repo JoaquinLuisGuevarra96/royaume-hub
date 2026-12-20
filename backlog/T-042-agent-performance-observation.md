@@ -21,8 +21,8 @@ Observe how coding agents perform on Royaume over time, compare to the baseline 
 
 ## Acceptance criteria
 
-- [ ] `research/agent-performance.md` states the same scope: backfill, evaluation after 10 logged sessions (no fixed date).
-- [ ] `research/agent-performance-log.md` has entries for all sessions since 2026-12-20.
+- [x] `research/agent-performance.md` states the same scope: backfill, evaluation after 10 logged sessions (no fixed date).
+- [x] `research/agent-performance-log.md` has entries for all sessions since 2026-12-20.
 - [ ] Every new session adds one entry at close.
 - [ ] At evaluation: the log has an "Evaluation" section that answers the three questions in the plan and gives an outcome.
 
