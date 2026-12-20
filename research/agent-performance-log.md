@@ -15,9 +15,57 @@ Append one entry per session. Keep each entry short.
 ## Entries
 
 - Date: 2026-12-20
-  Branch / PR: chore/project-cleanup
+  Branch / PR: chore/project-cleanup (#58)
   Tasks: cleanup (wiki, state, .githooks, docs, README)
   Smoke: SMOKE PASS
   Perf: 1.3463 ms (1 run)
   Rework rounds: 0
   Notes: baseline planted.
+
+- Date: 2026-12-20
+  Branch / PR: feat/population-depth-v2 (#57)
+  Tasks: T-039 population depth v2
+  Smoke: SMOKE PASS
+  Perf: not recorded
+  Rework rounds: not recorded
+  Notes: demographics v2, town hall, residency v2, resident movement, hexagonal values.
+
+- Date: 2026-12-20
+  Branch / PR: feat/audio-pass-v1 (#50)
+  Tasks: T-032 audio pass v1
+  Smoke: SMOKE PASS
+  Perf: not recorded
+  Rework rounds: not recorded
+  Notes: named sound effects and looping music; muted with K.
+
+- Date: 2026-12-20
+  Branch / PR: perf/per-frame-update-cost (#51)
+  Tasks: T-033 performance pass v1
+  Smoke: SMOKE PASS
+  Perf: baseline 3.389 ms, after 1.909 ms (-43.7%), 3 runs
+  Rework rounds: not recorded
+  Notes: HUD text diffing, hidden-panel skips, cached counts, cached passerby and spawner state, perf.gd benchmark.
+
+- Date: 2026-12-20
+  Branch / PR: docs/project-state-summary (#69)
+  Tasks: session-start state summary rule (docs/ORCHESTRATION.md v3.3 A1.1)
+  Smoke: SMOKE PASS
+  Perf: not recorded
+  Rework rounds: 0
+  Notes: A1.1 added; session-open.sh NEXT hint; HANDOFF.md note; TODO.md proposal to sync AGENTS.md and roles/planner.md.
+
+- Date: 2026-12-20
+  Branch / PR: chore/park-windows-packaging (#70), docs/repo-split (#71)
+  Tasks: T-040 parked; T-041 repo split into royaume-game, royaume-hub, royaume-wiki
+  Smoke: SMOKE PASS on main before split
+  Perf: not recorded
+  Rework rounds: 0
+  Notes: old Royaume repo archived; new repos public; local parent folder set up.
+
+- Date: 2026-12-20
+  Branch / PR: docs/next-agenda (#1, royaume-hub)
+  Tasks: T-042 backfill; T-043 playability review added; next agenda drafted
+  Smoke: not run (docs only)
+  Perf: not recorded
+  Rework rounds: 0
+  Notes: evaluation trigger changed from fixed date to 10 logged sessions; backfill entries added in this commit.
