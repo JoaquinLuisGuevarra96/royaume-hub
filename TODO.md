@@ -12,7 +12,7 @@
 
 Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after that.
 
-- T-044 inn rework v2 (top item, scoped): full inn rework with lodging economy. Rooms = capacity, 5 coins per guest per night, one night for now. MINOR bump. See `backlog/T-044-inn-rework-v2.md`. Work in `royaume-game`.
+- T-044 inn rework v2: done (PR #1 in royaume-game, smoke PASS). See `done/T-044-inn-rework-v2.md`.
 - T-043 playability review (blocked): Director not available now. Stays in backlog.
 - T-042 agent performance observation (ongoing): one log entry per session; evaluate after 10 logged sessions.
 - Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
@@ -41,6 +41,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - Sync the session-start state summary into `AGENTS.md` §1.1 and `roles/planner.md` (what: add one line pointing to docs/ORCHESTRATION.md §6.1 A1.1; why: AGENTS.md is a synced copy and role files are not edited on own initiative; benefit: the rule is seen even before ORCHESTRATION is read; cost: one sync edit; risk: low; measure: both files name A1.1).
 
 ## Recent Sessions
+
+- 2026-12-20: T-044 inn rework v2 implemented in royaume-game (feat/inn-rework-v2, PR #1): rooms = capacity, lodging 5 coins/night, appeal, save/load migration, UI, smoke PASS.
 
 - 2026-12-20: added T-042 (agent performance observation) and T-043 (playability review); drafted the next agenda for the next 2 to 4 sessions. Evaluation date changed to 10 logged sessions.
 

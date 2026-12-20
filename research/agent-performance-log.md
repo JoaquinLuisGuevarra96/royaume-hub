@@ -84,3 +84,11 @@ Append one entry per session. Keep each entry short.
   Perf: not recorded
   Rework rounds: 0
   Notes: lodging 5 coins per night placeholder; currency rename recommends "coin".
+
+- Date: 2026-12-20
+  Branch / PR: feat/inn-rework-v2 (#1, royaume-game)
+  Tasks: T-044 inn rework v2 implemented
+  Smoke: SMOKE PASS
+  Perf: not recorded
+  Rework rounds: 1
+  Notes: room count = capacity, lodging 5 coins/night, appeal affects spawn rate, save/load migration, UI, smoke PASS; one smoke-expectation update for lodging income.
