@@ -69,3 +69,10 @@ Append one entry per session. Keep each entry short.
   Perf: not recorded
   Rework rounds: 0
   Notes: evaluation trigger changed from fixed date to 10 logged sessions; backfill entries added in this commit.
+- Date: 2026-12-20
+  Branch / PR: docs/manners-research (#4)
+  Tasks: research note on medieval town manners and etiquette (research/manners.md)
+  Smoke: not run (docs only)
+  Perf: not recorded
+  Rework rounds: 0
+  Notes: hospitality, public behavior, table manners, guild rules, foreign merchants, status; with sources and game hooks.
