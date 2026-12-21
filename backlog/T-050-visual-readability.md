@@ -10,6 +10,7 @@ Make buildings and data easy to read on screen.
 ## Context
 
 - Labels and icons are not always clear.
+- Hover label (AC-1) is covered by T-060 AC-4 (play session 2, 2026-12-21).
 
 ## Acceptance criteria
 

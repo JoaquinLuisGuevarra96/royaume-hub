@@ -1,0 +1,57 @@
+{
+  "id": "T-058",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Q and E turn the visible game view in 45-degree steps instead of changing an ignored camera rotation.",
+  "refs": [
+    "none (no FR-### IDs exist in royaume-hub docs/REQUIREMENTS.md; backlog ticket T-058)"
+  ],
+  "context_refs": [
+    "royaume-hub/backlog/T-058-camera-rotation-qe.md",
+    "royaume-hub/inbox/2026-12-21-play-session-2.md",
+    "royaume-hub/docs/ORCHESTRATION.md"
+  ],
+  "constraints": [
+    "no new dependencies",
+    "GDScript only",
+    "keep all existing smoke markers and SMOKE PASS",
+    "performance benchmark stays at or below 5.0 ms",
+    "verify commands run from the royaume-game repo root"
+  ],
+  "artifact_paths": [
+    "game/scripts/camera.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "At runtime the main scene Camera2D has ignore_rotation false so its rotation turns the rendered view; Q and E still change rotation by -PI/4 and +PI/4.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-058 AC-1 PASS\"'"
+    },
+    {
+      "id": "AC-2",
+      "statement": "smoke.gd prints T-058 AC-1 PASS, all existing T-057 AC-1 through T-057 AC-7 markers, and SMOKE PASS.",
+      "verify": "bash -c 'out=$(\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1); printf \"%s\\n\" \"$out\" | grep -qx \"T-058 AC-1 PASS\" || exit 1; i=1; while [ $i -le 7 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-057 AC-$i PASS\" || exit 1; i=$((i+1)); done; printf \"%s\\n\" \"$out\" | grep -qx \"SMOKE PASS\"'"
+    }
+  ],
+  "out_of_scope": [
+    "true isometric projection or camera tilt (T-062)",
+    "macro and micro views (T-062)",
+    "pan or zoom changes",
+    "changing the 45-degree rotation step"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a change outside artifact_paths",
+    "needs new art or a new sprite"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-freebuff",
+      "at": "2026-12-21T12:17:45Z",
+      "digest": "sha256:3103d16ee8da82c1a0828b66d30bfab88f771aa84403ec8bceef847e4fad7d83"
+    }
+  ]
+}
