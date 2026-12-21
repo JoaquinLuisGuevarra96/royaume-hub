@@ -23,4 +23,4 @@ Next agenda window: the next 2 to 4 sessions (see TODO.md).
 
 ## Owner
 
-- Active builder: (none). Set to your name when you start.
+- Active builder: Freebuff, T-043 playability review (2026-12-21).

@@ -42,6 +42,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 ## Recent Sessions
 
+- 2026-12-21: AGENDA_ACCEPTED (Director): Option A, T-043 playability review. Locked goal: the Director plays royaume-game 0.2.0, writes the definition of "playable", and the gaps become ranked tickets.
+
 - 2026-12-20: adopted the session-start summary proposal: added one line to `AGENTS.md` §1.1 and `roles/planner.md` pointing to `docs/ORCHESTRATION.md` §6.1 A1.1 (PR #10, hold H2, left for Director merge).
 
 - 2026-12-20: T-044 inn rework v2 implemented in royaume-game (feat/inn-rework-v2, PR #1): rooms = capacity, lodging 5 coins/night, appeal, save/load migration, UI, smoke PASS.
