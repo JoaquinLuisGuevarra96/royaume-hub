@@ -14,7 +14,7 @@ Make buildings and data easy to read on screen.
 
 ## Acceptance criteria
 
-- [ ] Each building shows a label on hover.
+- [x] Each building shows a label on hover. (Done in T-060 AC-5, 2026-12-21: hover shows the building name and a short info line.)
 - [ ] Icons are clear and consistent.
 - [ ] Tooltips explain key values.
 
