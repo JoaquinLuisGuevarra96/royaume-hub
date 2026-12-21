@@ -13,7 +13,7 @@ At session start, give the Director a short project state summary before the age
 ## Half-finished
 
 - (none)
-- T-047 first slice done in royaume-game (floating +coins text). Full T-047 and other backlog tickets remain open.
+- T-047 economy feedback loop done (slices 1 and 2). Manual visual check of warning markers pending.
 
 ## Next
 
