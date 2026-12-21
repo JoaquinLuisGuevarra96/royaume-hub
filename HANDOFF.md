@@ -12,13 +12,14 @@ At session start, give the Director a short project state summary before the age
 
 ## Half-finished
 
-- (none)
+- T-043 playability review: play session 1 done (2026-12-21). Waits for the Director to confirm the draft definition of "playable" in `backlog/T-043-playability-review.md`. Then move the ticket to `done/`.
 
 ## Next
 
 Next agenda window: the next 2 to 4 sessions (see TODO.md).
 
-- T-043 playability review (top item): Director plays the current build (royaume-game 0.2.0), defines "playable", lists the gaps.
+- T-057 passerbys reach inns (new, high): top next work. See `backlog/T-057-passerby-path-to-inn.md`.
+- T-045 clear early-game goal (high): next after T-057.
 - T-042 agent performance observation: one log entry per session; evaluate after 10 logged sessions (see research/agent-performance.md).
 
 ## Owner

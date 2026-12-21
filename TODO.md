@@ -13,7 +13,8 @@
 Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after that.
 
 - T-044 inn rework v2: done (PR #1 in royaume-game, smoke PASS). See `done/T-044-inn-rework-v2.md`.
-- T-043 playability review (blocked): Director not available now. Stays in backlog.
+- T-043 playability review (active, 2026-12-21): play session 1 done. One blocker gap: passerbys do not go to inns (T-057). Definition of "playable" drafted; waits for Director confirm. See `backlog/T-043-playability-review.md`.
+- T-057 passerbys reach inns (new, high): top next work after T-043.
 - T-042 agent performance observation (ongoing): one log entry per session; evaluate after 10 logged sessions.
 - Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
 
@@ -26,7 +27,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 ## Open Decisions
 
-- What "playable" means to the Director (to be written in T-043).
+- What "playable" means to the Director: draft in T-043 Notes; waits for Director confirm.
 - Rename currency from "money" to "coin" (research recommends "coin" as the generic term; see research/inn-lodging.md).
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Start trigger for The Great Sickness event (TBD; future distant version, D-009).
@@ -41,6 +42,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - (none open; the session-start summary sync was adopted in PR #10).
 
 ## Recent Sessions
+
+- 2026-12-21: T-043 playability review, play session 1 (Director): placed two inns; passerbys did not go to them; stopped immediately. Gap T-057 opened (passerbys reach inns). Ranked gaps in `backlog/T-043-playability-review.md`.
 
 - 2026-12-21: AGENDA_ACCEPTED (Director): Option A, T-043 playability review. Locked goal: the Director plays royaume-game 0.2.0, writes the definition of "playable", and the gaps become ranked tickets.
 
