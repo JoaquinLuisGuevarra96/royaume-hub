@@ -1,7 +1,7 @@
 # T-043: Playability review
 
 Priority: high
-Status: backlog
+Status: done
 
 ## Goal
 
@@ -16,7 +16,7 @@ Find out why the game is not playable to the Director's standard. The Director p
 ## Acceptance criteria
 
 - [x] The Director plays the current build (royaume-game main) for at least one session and records what blocks or spoils play.
-- [ ] The Director writes a short definition of "playable" in the Notes of this ticket.
+- [x] The Director writes a short definition of "playable" in the Notes of this ticket.
 - [x] Each gap becomes a new ticket in `backlog/` (T-###) or an open decision in `TODO.md`.
 - [x] The gaps are ranked by priority, and the top 1 to 2 are named as the next work.
 
@@ -35,9 +35,13 @@ Find out why the game is not playable to the Director's standard. The Director p
 - Stop point: "immediately" — the passerbys were not going to the inns.
 - Result: the core loop does not close. No visit, no income.
 
-### Definition of "playable" (draft, waits for Director confirm)
+### Definition of "playable" (Director, confirmed 2026-12-21)
 
-"Playable" means: I place an inn, and passerbys walk to it. I see money go up. I do not want to stop immediately.
+"Playable means I place a building in the world, and passerbys, after spawning, continue towards the other end. They have a sort of idea of what buildings they want to go into or businesses to visit, and if they exist in the world, they will walk to it. Once they visit and partake in a business, they will pay with coins. I will then see coins go up."
+
+- This replaces the earlier draft definition.
+- New point: passerbys have a wish for a building type. They walk to a matching building if it exists.
+- T-057 is updated to include this point.
 
 ### Cause found by the assistant (code read)
 
@@ -48,7 +52,7 @@ Find out why the game is not playable to the Director's standard. The Director p
 
 ### Ranked gaps
 
-1. Blocker: passerbys do not go to inns. When an inn is not on the hidden row 8 line, it gets no visitors and no income. The player cannot see the road. New ticket: T-057.
+1. Blocker: passerbys do not go to inns. When an inn is not on the hidden row 8 line, it gets no visitors and no income. Passerbys also do not show a wish for a building type. The player cannot see the road. New ticket: T-057.
 2. T-045 clear early-game goal (unchanged rank 1 of the brainstormed follow-ups).
 
 ### Next work (top 1 to 2)

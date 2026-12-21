@@ -12,7 +12,7 @@ At session start, give the Director a short project state summary before the age
 
 ## Half-finished
 
-- T-043 playability review: play session 1 done (2026-12-21). Waits for the Director to confirm the draft definition of "playable" in `backlog/T-043-playability-review.md`. Then move the ticket to `done/`.
+- (none)
 
 ## Next
 
@@ -20,8 +20,8 @@ Next agenda window: the next 2 to 4 sessions (see TODO.md).
 
 - T-057 passerbys reach inns (new, high): top next work. See `backlog/T-057-passerby-path-to-inn.md`.
 - T-045 clear early-game goal (high): next after T-057.
-- T-042 agent performance observation: one log entry per session; evaluate after 10 logged sessions (see research/agent-performance.md).
+- T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 
 ## Owner
 
-- Active builder: Freebuff, T-043 playability review (2026-12-21).
+- Active builder: none. T-043 is in `done/`. Next builder owns T-057.

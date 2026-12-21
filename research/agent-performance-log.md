@@ -92,3 +92,21 @@ Append one entry per session. Keep each entry short.
   Perf: not recorded
   Rework rounds: 1
   Notes: room count = capacity, lodging 5 coins/night, appeal affects spawn rate, save/load migration, UI, smoke PASS; one smoke-expectation update for lodging income.
+
+- Date: 2026-12-21
+  Branch / PR: docs/t043-playability-review (royaume-hub)
+  Tasks: T-043 playability review done; T-057 opened
+  Smoke: not run (docs only)
+  Perf: not recorded
+  Rework rounds: 0
+  Notes: Director played royaume-game 0.2.0; passerbys did not go to inns. Cause: straight row 8 walk, exact-cell visit, hidden road. Director confirmed the definition of "playable". Evaluation trigger met (10 sessions after the baseline).
+
+## Evaluation (2026-12-21)
+
+Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).
+
+- Did smoke stay green? Yes. Every code session with a recorded run printed `SMOKE PASS`. Docs-only sessions did not run it.
+- Did the perf mean stay below 5.0 ms? Yes. Recorded values: 1.3463 ms baseline (1 run), 1.909 ms after the perf pass (3 runs), about 1.35 ms (1 run). Many sessions did not record perf.
+- Did rework stay at or below 1 per session? Yes. Recorded values were 0 or 1 (inn rework v2 had 1). Some sessions did not record it.
+- Gaps: perf and rework are often `not recorded`; measure them more often.
+- Outcome: agent performance stayed within the targets over the first 10 logged sessions.
