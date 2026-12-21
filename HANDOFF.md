@@ -18,16 +18,13 @@ At session start, give the Director a short project state summary before the age
 
 Next agenda window: the next 2 to 4 sessions (see TODO.md).
 
-- Next session (Director, play session 2): speed fix + UI clarity first. Contracts drafted in `backlog/`, wait for Director co-sign:
-  - T-058 camera rotation with Q/E (high, small): set Camera2D `ignore_rotation` to false.
-  - T-049 pacing controls (high): speed 2x and 4x also scale passerby and resident walking and passerby spawning.
-  - T-059 remove zoning for now (high, small).
-  - T-060 clear UI and controls (high): small top bar, Build menu with Buildings and Actions only, Help panel (H), build prompt, hover building info.
-- Later: T-061 passerby flow factors (time of day, weather); T-062 macro grid view and micro detailed view (design first).
-- T-045 clear early-game goal (high): after the playability fixes. See `backlog/T-045-clear-early-game-goal.md`.
+- Speed fix + UI clarity is done: T-058, T-049, T-059, T-060 in `done/` (PR #4 in royaume-game, merged b04a419).
+- Manual play pass after the next release: Director checks Q/E turn the view, speed 2x/4x speeds up passers and spawning, zoning is gone, Help on F10, hover building info, and the smaller top bar.
+- Next work options (Director to pick): T-045 clear early-game goal (high), or start the T-062 design for macro grid view and micro detailed view (high, design first).
+- Later: T-061 passerby flow factors (time of day, weather).
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`.
 
 ## Owner
 
-- Active builder: none. T-057 is in `done/`. Next builder starts with T-058.
+- Active builder: none. T-058, T-049, T-059, T-060 are in `done/`.

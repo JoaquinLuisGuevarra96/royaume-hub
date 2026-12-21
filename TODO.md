@@ -15,7 +15,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - T-044 inn rework v2: done (PR #1 in royaume-game, smoke PASS). See `done/T-044-inn-rework-v2.md`.
 - T-043 playability review: done (2026-12-21). Director confirmed the definition of "playable". Ranked gaps: T-057 (blocker), T-045. See `done/T-043-playability-review.md`.
 - T-057 passerbys reach inns: done (2026-12-21, PR #3 in royaume-game, merged 6880830). Smoke PASS (T-057 AC-1 to AC-7), perf 3.2123 ms (1 run). See `done/T-057-passerby-path-to-inn.md`.
-- Play session 2 (2026-12-21): see `inbox/2026-12-21-play-session-2.md`. Next session (Director): speed fix + UI clarity first. Contracts ready for co-sign: T-058 camera rotation with Q/E, T-049 speed scales the simulation, T-059 remove zoning, T-060 clear UI and controls. Later: T-061 passerby flow factors, T-062 macro/micro view design.
+- Speed fix + UI clarity: done (2026-12-21, PR #4 in royaume-game, merged b04a419). T-058 camera rotation with Q/E, T-049 speed scales the simulation, T-059 remove zoning for now, T-060 clear UI and controls (Help on F10). Smoke PASS (19 markers), perf 3.15 to 3.93 ms (5 runs). See `done/`.
+- Play session 2 notes: `inbox/2026-12-21-play-session-2.md`. Later: T-045 early-game goal, T-061 passerby flow factors, T-062 macro/micro view design.
 - T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). See `research/agent-performance-log.md`.
 - Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
 
@@ -36,7 +37,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 ## Decisions Settled
 
 - Definition of "playable" (Director, 2026-12-21): place a building, passerbys want a building type and walk to it if it exists, pay with coins, and the player sees coins go up. See `done/T-043-playability-review.md`.
-- Zoning removed for now (Director, 2026-12-21): zones had no gameplay effect; remove the zone menu, keys, overlay and HUD label. Reintroduce later only with a clear meaning. See `backlog/T-059-remove-zoning.md`.
+- Zoning removed for now (Director, 2026-12-21): zones had no gameplay effect; remove the zone menu, keys, overlay and HUD label. Reintroduce later only with a clear meaning. See `done/T-059-remove-zoning.md`.
+- Help key is F10 (Director, 2026-12-21): H places Housing. Help also has a button in the Actions menu; it can move into a menu later. See `done/T-060-clear-ui-and-controls.md`.
 - Game name: Royaume (D-003).
 - Post-Black Death and environmental events: planned for a future distant version; trigger TBD (D-009).
 
@@ -45,6 +47,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - (none open; the session-start summary sync was adopted in PR #10).
 
 ## Recent Sessions
+
+- 2026-12-21: Speed fix + UI clarity built in royaume-game (fix/speed-and-ui-clarity, PR #4, merged b04a419): T-058 camera `ignore_rotation`, T-049 speed scales passerby and resident walking and spawning, T-059 zoning removed, T-060 small top bar, Help panel on F10 with Help button, build prompt, hover building info, sound/trade/court in dashboard. T-060 contract v2 co-signed (F10). Smoke PASS (19 markers), perf 3.15 to 3.93 ms (5 runs; limit 5.0 ms), all 16 contract verify commands exit 0. Review: same-context. Terminal state Complete; stop code CONSENSUS. Retro: worked — code read found the Q/E cause and the speed gap; smoke caught each task; friction — local smoke raced with the open game window on save_0 (verify used a separate APPDATA); the signed T-060 contract had the H key conflict, fixed by v2 co-sign; no proposal.
 
 - 2026-12-21: T-060 contract v2 co-signed (Director): Help key changed from H to F10 because H places Housing. Full batch T-058, T-049, T-059, T-060 now signed.
 

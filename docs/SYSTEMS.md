@@ -7,12 +7,12 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 - Grid-based map. Tiles: grass, dirt road, stone road, water, forest, rock.
 - The town starts next to a main road. Passerbys travel along the road.
 - Buildings snap to the grid. Roads connect buildings to the main road.
-- Zones: tiles can be painted residential, commercial or farming (v1: display and storage only; no gameplay effects yet).
-- Camera: 2.5D view. Pan, zoom, and rotate in 8 directions (45-degree steps with Q/E). 2.5D presentation (T-027): building sprites are drawn with a small lift and shadow over a grass grid; world logic stays grid-aligned (no true isometric projection yet).
+- Zones: removed for now (T-059, 2026-12-21). No zone menu, keys, overlay or HUD label; old saves with zone entries load and ignore them. Reintroduce later only with a clear meaning.
+- Camera: 2.5D view. Pan, zoom, and rotate in 8 directions (45-degree steps with Q/E). T-058 makes the rotation apply to the view (Camera2D `ignore_rotation` false). 2.5D presentation (T-027): building sprites are drawn with a small lift and shadow over a grass grid; world logic stays grid-aligned (no true isometric projection yet; macro/micro views are T-062).
 
 ## 2. Time System
 
-- Real-time with pause and speed (1x, 2x, 4x).
+- Real-time with pause and speed (1x, 2x, 4x). T-049: speed scales the whole simulation: clock, passerby and resident walking, and passerby spawning. Pause stops them.
 - One in-game hour = one real minute. One in-game day = 24 real minutes.
 - Day and night cycle. Some businesses close at night.
 - Seasons deferred to a later update.
@@ -179,16 +179,19 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 
 ## 10. UI
 
-- Top bar: money, population, happiness, date, speed, pause.
+- Top bar (T-060): money, day and time, speed, population, happiness only. Sound, trade and court status are in the dashboard (F2).
 - Left panel: build menu.
 - Right panel: selected building or person details.
 - Budget view: total income, total expenses and net; toggle with key B.
 - Tech panel: 20 techs with group, cost, time and status; toggle with key T.
 - Bottom: alerts and messages. Alert bar shows low food, low money, and unhappy residents.
 - Tutorial hint: short hints at the bottom guide the first run. Tutorial v2 (T-028) adds guided objectives: five ordered objectives (place an inn, earn income, build housing, employ residents, research a tech) tracked by tutorial_step in main.gd. The step auto-advances when the current objective is met, and when all five are done the hint says the tutorial is complete. The TutorialHint label shows the current objective text. tutorial_step is saved and loaded; old saves start at step 0. No new keys; objectives never block player actions.
-- Build menu: left panel is the primary way to place buildings, paint zones and trigger actions. It has Buildings, Zones and Actions sections; selecting an item sets build_mode or triggers the action. Keys stay as shortcuts. The brewery has no key.
+- Build menu (T-060): left panel with two sections, Buildings and Actions; selecting an item sets build_mode or triggers the action. Keys stay as shortcuts; Town Hall and Brewery have no key. Developer tools are keys only (F1 debug, F2 dashboard, F3 god mode, F4 grant money in god mode). Zone buttons are removed (T-059).
+- Build prompt (T-060): when a build mode is selected, a plain line above the tutorial hint says what will be placed and that Esc cancels.
+- Help panel (T-060): toggle with F10 or the Help button. Lists the controls in plain words: pan, zoom, rotate, pause, speed, build keys, actions, cancel, help, dashboard, developer tools.
+- Hover info (T-060): hovering over a building shows its name and a short info line (for an inn: level, occupied/rooms, appeal); empty ground shows nothing.
 - Inn level (T-029): the Actions section has an InnLevel label (current level and the next upgrade cost) and an upgrade button. At level 3 the button shows the max state and is disabled.
-- Sound: toggle with K (mutes sound effects and music together; the top bar and build menu show Sound: on or off). Audio pass (T-032) adds named sound effects generated in code (build, upgrade, denied, income, restock, research) and one looping code-generated background music track on its own player, so sound effects do not cut the music off. No external audio files.
+- Sound: toggle with K (mutes sound effects and music together; the dashboard and the Sound button show on or off). Audio pass (T-032) adds named sound effects generated in code (build, upgrade, denied, income, restock, research) and one looping code-generated background music track on its own player, so sound effects do not cut the music off. No external audio files.
 - Art (art pass, T-027): pixel-art sprites in assets/sprites/ for inn, tavern, market, housing, farm, counting house, courthouse, road, grass, and passerbys; buildings draw with a small lift and shadow; colored-rectangle fallback stays when a sprite file is absent.
 - Performance pass (T-033): HUD labels update only when their text changes; hidden budget and tech panels skip their update work and the tech list updates only when its state changes; counting-house and courthouse counts are cached and refreshed at most every 0.5 s; business timers update in place; passerbys cache their unit direction and grid method checks; the spawner caches node references; the grid building dictionary is read without copying. Headless benchmark: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/perf.gd` runs a fixed town (20 buildings, 40 passerbys, 300 iterations) and prints PERF avg_ms and PERF PASS below 5.0 ms. T-033 result: baseline mean 3.389 ms, after mean 1.909 ms over 3 runs each.
 - Minimap (maybe later).

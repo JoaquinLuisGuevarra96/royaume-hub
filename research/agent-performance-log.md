@@ -109,6 +109,14 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 0
   Notes: wish cycle inn/tavern/market, road row 8 drawn, reach within 4 rows, alert for far/blocked businesses, same-context review, one smoke catch fixed before commit.
 
+- Date: 2026-12-21
+  Branch / PR: fix/speed-and-ui-clarity (#4, royaume-game)
+  Tasks: T-058 camera rotation, T-049 speed scales simulation, T-059 remove zoning, T-060 clear UI and controls
+  Smoke: SMOKE PASS (19 markers)
+  Perf: 3.15 to 3.93 ms (5 runs; limit 5.0 ms)
+  Rework rounds: 0
+  Notes: T-060 contract v2 co-signed (F10 Help key, H is Housing). Local smoke raced with the open game window on save_0 (autosave); verify used a separate APPDATA folder. Same-context review.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).

@@ -5,7 +5,8 @@ Run these by hand before a release. Check each box.
 ## Core loop
 
 - [ ] Place an inn; passerbys arrive and income increases.
-- [ ] Pause and speed controls work (1x, 2x, 4x).
+- [ ] Pause and speed controls work (1x, 2x, 4x); passers and spawning also speed up.
+- [ ] Q/E turn the view in 45 degree steps.
 - [ ] Save, reload, and see the inn still there.
 
 ## Economy
@@ -22,7 +23,9 @@ Run these by hand before a release. Check each box.
 ## Tech and UI
 
 - [ ] Tech tree (T) researches one tech.
-- [ ] Build menu places buildings and zones.
+- [ ] Build menu places buildings and runs actions; no zoning.
+- [ ] Help panel (F10) lists the controls.
+- [ ] Hover a building shows its name and info.
 - [ ] Sound toggle (K) mutes and unmutes.
 
 ## Developer tools
