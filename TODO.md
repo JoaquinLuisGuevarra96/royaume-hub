@@ -14,7 +14,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 - T-044 inn rework v2: done (PR #1 in royaume-game, smoke PASS). See `done/T-044-inn-rework-v2.md`.
 - T-043 playability review: done (2026-12-21). Director confirmed the definition of "playable". Ranked gaps: T-057 (blocker), T-045. See `done/T-043-playability-review.md`.
-- T-057 passerbys reach inns (new, high): top next work after T-043.
+- T-057 passerbys reach inns (active, 2026-12-21): plan, preview and contract v1 written; waits for Director co-sign. Work in `royaume-game` on `feat/passerby-path-to-inn`; MINOR bump. See `backlog/T-057-passerby-path-to-inn.md` and `backlog/T-057.contract.json`.
 - T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). See `research/agent-performance-log.md`.
 - Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
 
@@ -42,6 +42,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - (none open; the session-start summary sync was adopted in PR #10).
 
 ## Recent Sessions
+
+- 2026-12-21: AGENDA_ACCEPTED (Director): T-057 passerbys reach inns. Locked goal: passerbys want a building type, walk along the visible road to the matching building the player placed, pay coins, and the player sees a clear signal when a business cannot get visitors. Step [1] PLAN: preview and contract v1 written; waits for Director co-sign.
 
 - 2026-12-21: T-043 playability review done (Director confirmed the definition of "playable"; T-057 updated with the passerby wish). T-042 log entry added; 11 sessions logged. Retro: worked — play session then code read found the cause fast; friction — the play session had no logged start point; no proposal.
 
