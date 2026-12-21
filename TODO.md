@@ -46,6 +46,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 ## Recent Sessions
 
+- 2026-12-21: T-060 contract v2 co-signed (Director): Help key changed from H to F10 because H places Housing. Full batch T-058, T-049, T-059, T-060 now signed.
+
 - 2026-12-21: AGENDA_ACCEPTED (Director): speed fix + UI clarity. Locked goal: Q/E turn the view (T-058), game speed scales walking and spawning (T-049), zoning removed for now (T-059), clear top bar, Build menu, Help panel, build prompt and hover building info (T-060). Batch co-sign (G7): T-058, T-049, T-059, T-060. Branch fix/speed-and-ui-clarity in royaume-game. Predicted bump: minor (0.4.0).
 
 - 2026-12-21: Play session 2 by the Director on royaume-game main 6880830. Notes in `inbox/2026-12-21-play-session-2.md`. Answers: Q/E does nothing; remove zoning; next session speed fix + UI clarity. Opened T-058, T-059, T-060, T-061, T-062; updated T-049 and T-050. Cause of Q/E found: `Camera2D.ignore_rotation` is true.
