@@ -15,6 +15,7 @@ Make saving and loading safe and clear.
 
 - [ ] The game autosaves on a timer.
 - [ ] The player can pick a save slot.
+- [ ] Each save slot shows day, money, and population before loading.
 - [ ] A failed load shows a clear error.
 
 ## Verify

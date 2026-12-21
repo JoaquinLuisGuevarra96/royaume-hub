@@ -13,10 +13,13 @@ At session start, give the Director a short project state summary before the age
 ## Half-finished
 
 - (none)
+- T-047 first slice done in royaume-game (floating +coins text). Full T-047 and other backlog tickets remain open.
 
 ## Next
 
 Next agenda window: the next 2 to 4 sessions (see TODO.md).
+
+- New backlog tickets: T-071 auto-pause on alert, T-072 road access preview, T-073 restore camera on load.
 
 - Speed fix + UI clarity is done: T-058, T-049, T-059, T-060 in `done/` (PR #4 in royaume-game, merged b04a419).
 - Manual play pass after the next release: Director checks Q/E turn the view, speed 2x/4x speeds up passers and spawning, zoning is gone, Help on F10, hover building info, and the smaller top bar.

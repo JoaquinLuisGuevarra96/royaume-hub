@@ -16,6 +16,9 @@ Show the player income per visit, stock levels, and warnings when stock runs out
 - [ ] The UI shows income per visit.
 - [ ] The UI shows current stock for each good.
 - [ ] The UI warns when a good runs out.
+- [ ] A warning marker appears above a building with a stock shortage or other alert.
+- [ ] The marker clears when the issue is fixed.
+- [ ] Hovering or clicking the marker explains the cause.
 
 ## Verify
 

@@ -27,6 +27,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - Per-resident tracking and demographics depth.
 - Environmental events (Phase 14, future distant version).
 - Windows packaging (T-040): parked far away. Do not start until the Director says the game is playable. No timeline.
+- New backlog (2026-12-21 brainstorm): building warning markers (T-047), per-building stock (T-065), resident wants and hover info (T-053), weather, climate and seasons (T-054), pause-and-plan mode (T-066), save slot previews (T-048), demolish buildings (T-067), daily event log (T-068), mouse camera controls (T-069), 3D gamespace conversion study (T-070).
+- New backlog (2026-12-21 second brainstorm): auto-pause on alert (T-071), road access preview (T-072), restore camera on load (T-073).
 
 ## Open Decisions
 
@@ -49,6 +51,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 ## Recent Sessions
 
+- 2026-12-21: Implemented T-047 first slice in royaume-game (floating +coins text at the building on a visit); added backlog tickets T-065 to T-073; updated TODO.md and HANDOFF.md. Smoke PASS.
 - 2026-12-21: Speed fix + UI clarity built in royaume-game (fix/speed-and-ui-clarity, PR #4, merged b04a419): T-058 camera `ignore_rotation`, T-049 speed scales passerby and resident walking and spawning, T-059 zoning removed, T-060 small top bar, Help panel on F10 with Help button, build prompt, hover building info, sound/trade/court in dashboard. T-060 contract v2 co-signed (F10). Smoke PASS (19 markers), perf 3.15 to 3.93 ms (5 runs; limit 5.0 ms), all 16 contract verify commands exit 0. Review: same-context. Terminal state Complete; stop code CONSENSUS. Retro: worked — code read found the Q/E cause and the speed gap; smoke caught each task; friction — local smoke raced with the open game window on save_0 (verify used a separate APPDATA); the signed T-060 contract had the H key conflict, fixed by v2 co-sign; no proposal.
 
 - 2026-12-21: T-060 contract v2 co-signed (Director): Help key changed from H to F10 because H places Housing. Full batch T-058, T-049, T-059, T-060 now signed.

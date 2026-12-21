@@ -16,6 +16,7 @@ Deepen the people side of the town.
 - [ ] Residents gain new needs over time.
 - [ ] Wants affect happiness and income.
 - [ ] The player can see unmet needs.
+- [ ] Hovering over a person shows their wants, needs, and basic info (name, origin, home, job).
 
 ## Verify
 
