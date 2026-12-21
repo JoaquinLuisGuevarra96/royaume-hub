@@ -1,0 +1,84 @@
+{
+  "id": "T-060",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Make the screen and controls clear to a new player: a small top bar, a Build menu with only Buildings and Actions, a build prompt, a Help panel listing all controls in plain words, and hover info for buildings.",
+  "refs": [
+    "none (no FR-### IDs exist in royaume-hub docs/REQUIREMENTS.md; backlog ticket T-060)"
+  ],
+  "context_refs": [
+    "royaume-hub/backlog/T-060-clear-ui-and-controls.md",
+    "royaume-hub/inbox/2026-12-21-play-session-2.md",
+    "royaume-hub/docs/ORCHESTRATION.md"
+  ],
+  "constraints": [
+    "no new dependencies",
+    "GDScript only",
+    "no new art or icons",
+    "keep all existing keys working; only add H for Help",
+    "keep all existing smoke markers and SMOKE PASS",
+    "performance benchmark stays at or below 5.0 ms",
+    "verify commands run from the royaume-game repo root"
+  ],
+  "artifact_paths": [
+    "game/scripts/ui_shell.gd",
+    "game/scripts/main.gd",
+    "game/scripts/grid_map.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "The top bar shows only Money, Day and time, Speed, Population and Happiness; the Zone, Stock, Build, Sound, Trade and Court labels are not in the top bar.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-060 AC-1 PASS\"'"
+    },
+    {
+      "id": "AC-2",
+      "statement": "The Build menu has only two sections, Buildings and Actions, and no developer tool buttons (F1, F2 and F3 keys still work); when a build mode is selected, a plain prompt says what will be placed and that Esc cancels.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-060 AC-2 PASS\"'"
+    },
+    {
+      "id": "AC-3",
+      "statement": "A Help panel opens with the H key and a Help button; it lists the controls in plain words: pan, zoom, rotate, pause, speed, build keys, cancel, help and dashboard.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-060 AC-3 PASS\"'"
+    },
+    {
+      "id": "AC-4",
+      "statement": "Sound, trade and court status remain reachable outside the top bar, in the Help panel or the dashboard.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-060 AC-4 PASS\"'"
+    },
+    {
+      "id": "AC-5",
+      "statement": "Hovering the mouse over a building shows its name and a short info line for it; hovering empty ground shows nothing.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-060 AC-5 PASS\"'"
+    },
+    {
+      "id": "AC-6",
+      "statement": "smoke.gd prints T-060 AC-1 through T-060 AC-5 PASS, all existing T-057 AC-1 through T-057 AC-7 markers, and SMOKE PASS.",
+      "verify": "bash -c 'out=$(\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1); i=1; while [ $i -le 5 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-060 AC-$i PASS\" || exit 1; i=$((i+1)); done; i=1; while [ $i -le 7 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-057 AC-$i PASS\" || exit 1; i=$((i+1)); done; printf \"%s\\n\" \"$out\" | grep -qx \"SMOKE PASS\"'"
+    }
+  ],
+  "out_of_scope": [
+    "new art or icons",
+    "tutorial rework (T-046)",
+    "macro and micro views (T-062)",
+    "zoning (T-059)",
+    "currency rename",
+    "changing keys other than adding H for Help"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a save format change",
+    "needs a change outside artifact_paths",
+    "needs new art or a new sprite"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-freebuff",
+      "at": "2026-12-21T12:17:45Z",
+      "digest": "sha256:15137237c221becf9a1c1e613b82cece5a83ebf3f255409f38988fa745a8715f"
+    }
+  ]
+}

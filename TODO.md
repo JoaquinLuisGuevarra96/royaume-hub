@@ -15,6 +15,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - T-044 inn rework v2: done (PR #1 in royaume-game, smoke PASS). See `done/T-044-inn-rework-v2.md`.
 - T-043 playability review: done (2026-12-21). Director confirmed the definition of "playable". Ranked gaps: T-057 (blocker), T-045. See `done/T-043-playability-review.md`.
 - T-057 passerbys reach inns: done (2026-12-21, PR #3 in royaume-game, merged 6880830). Smoke PASS (T-057 AC-1 to AC-7), perf 3.2123 ms (1 run). See `done/T-057-passerby-path-to-inn.md`.
+- Play session 2 (2026-12-21): see `inbox/2026-12-21-play-session-2.md`. Next session (Director): speed fix + UI clarity first. Contracts ready for co-sign: T-058 camera rotation with Q/E, T-049 speed scales the simulation, T-059 remove zoning, T-060 clear UI and controls. Later: T-061 passerby flow factors, T-062 macro/micro view design.
 - T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). See `research/agent-performance-log.md`.
 - Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
 
@@ -28,12 +29,14 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 ## Open Decisions
 
 - Rename currency from "money" to "coin" (research recommends "coin" as the generic term; see research/inn-lodging.md).
+- Meaning of zoning when it returns (TBD; removed for now, see T-059).
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Start trigger for The Great Sickness event (TBD; future distant version, D-009).
 
 ## Decisions Settled
 
 - Definition of "playable" (Director, 2026-12-21): place a building, passerbys want a building type and walk to it if it exists, pay with coins, and the player sees coins go up. See `done/T-043-playability-review.md`.
+- Zoning removed for now (Director, 2026-12-21): zones had no gameplay effect; remove the zone menu, keys, overlay and HUD label. Reintroduce later only with a clear meaning. See `backlog/T-059-remove-zoning.md`.
 - Game name: Royaume (D-003).
 - Post-Black Death and environmental events: planned for a future distant version; trigger TBD (D-009).
 
@@ -42,6 +45,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - (none open; the session-start summary sync was adopted in PR #10).
 
 ## Recent Sessions
+
+- 2026-12-21: Play session 2 by the Director on royaume-game main 6880830. Notes in `inbox/2026-12-21-play-session-2.md`. Answers: Q/E does nothing; remove zoning; next session speed fix + UI clarity. Opened T-058, T-059, T-060, T-061, T-062; updated T-049 and T-050. Cause of Q/E found: `Camera2D.ignore_rotation` is true.
 
 - 2026-12-21: T-057 passerbys reach inns built in royaume-game (feat/passerby-path-to-inn, PR #3, merged 6880830): wish cycle (inn, tavern, market), road on row 8 drawn, reach and path to the nearest matching business, alert for far or blocked businesses, smoke AC-1 to AC-7 PASS, perf 3.2123 ms (limit 5.0 ms). Review: same-context. Deviation: 3 commits, not 4 (test coverage shares the passerby commit). Terminal state Complete; stop code CONSENSUS. Retro: worked — smoke caught the vertical-path bug before any commit; friction — perf about 1.35 to 3.2 ms; no proposal. Manual play pass by the Director pending after release.
 
