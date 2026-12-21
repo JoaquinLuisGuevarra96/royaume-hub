@@ -20,7 +20,7 @@ Make the screen and the controls clear to a new player.
 - [ ] The top bar shows only Money, Day and time, Speed, Population and Happiness.
 - [ ] The Build menu has only two sections: Buildings and Actions. Developer tools are not buttons in the menu; F1, F2 and F3 still work.
 - [ ] When a build mode is selected, a plain prompt says what will be placed and that Esc cancels.
-- [ ] A Help panel opens with the H key and a Help button. It lists the controls in plain words: pan, zoom, rotate, pause, speed, build keys, cancel, help, dashboard.
+- [ ] A Help panel opens with the F10 key and a Help button. It lists the controls in plain words: pan, zoom, rotate, pause, speed, build keys, cancel, help, dashboard.
 - [ ] Hovering the mouse over a building shows its name and a short info line. Hovering empty ground shows nothing.
 - [ ] Sound, trade and court status stay reachable (Help panel or dashboard).
 - [ ] Smoke test covers the new checks and passes.
@@ -32,4 +32,6 @@ Make the screen and the controls clear to a new player.
 ## Notes
 
 - Hover info also covers T-050 AC-1.
+- Contract v2 (2026-12-21): Help key changed from H to F10, because H places Housing. Director co-signed.
+- Director note: Help can also live in a menu later; the Help button stays in the Actions menu for now.
 - No new art or icons in this task.
