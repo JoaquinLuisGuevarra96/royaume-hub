@@ -20,7 +20,7 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 ## 3. Resources
 
 - v1 good registry (T-030): five goods are data in main.gd (GOODS): grain, ale, food, ore and tools. Each good has a name, a base price and a category.
-- The town keeps one stock per good in `town_goods`, capped at 40 per good (GOOD_STOCK_CAP). get_good_stock, add_good and take_good read and move stock. Stock never goes below 0 and never above the cap.
+- v1 kept one town stock per good in `town_goods`. T-065 slice 1 adds per-building stock: each building keeps its own stock in `building_stock` (cell -> good -> amount, cap GOOD_STOCK_CAP per building). `town_goods` remains as the aggregate total (sum of building stocks) for HUD, alerts and consumption. Production (farm, brewery) moves goods between building stocks and updates the aggregate. Warnings fire per building when an input is empty or an output is full. Save/load persist both `town_goods` and `building_stock`.
 - Ore and tools are registry-only in v1: no building makes or buys them yet. Tools need the blacksmith and a buyer, both deferred.
 
 ### Raw (Goods, Not Living Things)

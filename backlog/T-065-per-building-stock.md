@@ -1,7 +1,7 @@
 # T-065: Per-building stock
 
 Priority: medium
-Status: backlog
+Status: in progress (slice 1: data model + production chain + inn/tavern consumption + HUD + warnings + save/load)
 
 ## Goal
 
