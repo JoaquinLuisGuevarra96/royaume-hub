@@ -46,6 +46,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 ## Recent Sessions
 
+- 2026-12-21: AGENDA_ACCEPTED (Director): speed fix + UI clarity. Locked goal: Q/E turn the view (T-058), game speed scales walking and spawning (T-049), zoning removed for now (T-059), clear top bar, Build menu, Help panel, build prompt and hover building info (T-060). Batch co-sign (G7): T-058, T-049, T-059, T-060. Branch fix/speed-and-ui-clarity in royaume-game. Predicted bump: minor (0.4.0).
+
 - 2026-12-21: Play session 2 by the Director on royaume-game main 6880830. Notes in `inbox/2026-12-21-play-session-2.md`. Answers: Q/E does nothing; remove zoning; next session speed fix + UI clarity. Opened T-058, T-059, T-060, T-061, T-062; updated T-049 and T-050. Cause of Q/E found: `Camera2D.ignore_rotation` is true.
 
 - 2026-12-21: T-057 passerbys reach inns built in royaume-game (feat/passerby-path-to-inn, PR #3, merged 6880830): wish cycle (inn, tavern, market), road on row 8 drawn, reach and path to the nearest matching business, alert for far or blocked businesses, smoke AC-1 to AC-7 PASS, perf 3.2123 ms (limit 5.0 ms). Review: same-context. Deviation: 3 commits, not 4 (test coverage shares the passerby commit). Terminal state Complete; stop code CONSENSUS. Retro: worked — smoke caught the vertical-path bug before any commit; friction — perf about 1.35 to 3.2 ms; no proposal. Manual play pass by the Director pending after release.
