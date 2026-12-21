@@ -17,6 +17,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - T-057 passerbys reach inns: done (2026-12-21, PR #3 in royaume-game, merged 6880830). Smoke PASS (T-057 AC-1 to AC-7), perf 3.2123 ms (1 run). See `done/T-057-passerby-path-to-inn.md`.
 - Speed fix + UI clarity: done (2026-12-21, PR #4 in royaume-game, merged b04a419). T-058 camera rotation with Q/E, T-049 speed scales the simulation, T-059 remove zoning for now, T-060 clear UI and controls (Help on F10). Smoke PASS (19 markers), perf 3.15 to 3.93 ms (5 runs). See `done/`.
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`. Later: T-045 early-game goal, T-061 passerby flow factors, T-062 macro/micro view design.
+- New (2026-12-21): T-063 buildings side tab, T-064 playability polish pass (UI feedback after PR #5).
 - T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). See `research/agent-performance-log.md`.
 - Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
 
