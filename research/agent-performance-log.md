@@ -101,6 +101,14 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 0
   Notes: Director played royaume-game 0.2.0; passerbys did not go to inns. Cause: straight row 8 walk, exact-cell visit, hidden road. Director confirmed the definition of "playable". Evaluation trigger met (10 sessions after the baseline).
 
+- Date: 2026-12-21
+  Branch / PR: feat/passerby-path-to-inn (#3, royaume-game)
+  Tasks: T-057 passerbys reach inns
+  Smoke: SMOKE PASS (T-057 AC-1 to AC-7)
+  Perf: 3.2123 ms (1 run; limit 5.0 ms)
+  Rework rounds: 0
+  Notes: wish cycle inn/tavern/market, road row 8 drawn, reach within 4 rows, alert for far/blocked businesses, same-context review, one smoke catch fixed before commit.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).

@@ -14,7 +14,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 - T-044 inn rework v2: done (PR #1 in royaume-game, smoke PASS). See `done/T-044-inn-rework-v2.md`.
 - T-043 playability review: done (2026-12-21). Director confirmed the definition of "playable". Ranked gaps: T-057 (blocker), T-045. See `done/T-043-playability-review.md`.
-- T-057 passerbys reach inns (new, high): top next work after T-043.
+- T-057 passerbys reach inns: done (2026-12-21, PR #3 in royaume-game, merged 6880830). Smoke PASS (T-057 AC-1 to AC-7), perf 3.2123 ms (1 run). See `done/T-057-passerby-path-to-inn.md`.
 - T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). See `research/agent-performance-log.md`.
 - Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
 
@@ -42,6 +42,10 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - (none open; the session-start summary sync was adopted in PR #10).
 
 ## Recent Sessions
+
+- 2026-12-21: T-057 passerbys reach inns built in royaume-game (feat/passerby-path-to-inn, PR #3, merged 6880830): wish cycle (inn, tavern, market), road on row 8 drawn, reach and path to the nearest matching business, alert for far or blocked businesses, smoke AC-1 to AC-7 PASS, perf 3.2123 ms (limit 5.0 ms). Review: same-context. Deviation: 3 commits, not 4 (test coverage shares the passerby commit). Terminal state Complete; stop code CONSENSUS. Retro: worked — smoke caught the vertical-path bug before any commit; friction — perf about 1.35 to 3.2 ms; no proposal. Manual play pass by the Director pending after release.
+
+- 2026-12-21: AGENDA_ACCEPTED (Director): T-057 passerbys reach inns. Locked goal: passerbys want a building type, walk along the visible road to the matching building the player placed, pay coins, and the player sees a clear signal when a business cannot get visitors. Step [1] PLAN: preview and contract v1 written; waits for Director co-sign.
 
 - 2026-12-21: T-043 playability review done (Director confirmed the definition of "playable"; T-057 updated with the passerby wish). T-042 log entry added; 11 sessions logged. Retro: worked — play session then code read found the cause fast; friction — the play session had no logged start point; no proposal.
 

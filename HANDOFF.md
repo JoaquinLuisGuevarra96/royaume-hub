@@ -18,10 +18,10 @@ At session start, give the Director a short project state summary before the age
 
 Next agenda window: the next 2 to 4 sessions (see TODO.md).
 
-- T-057 passerbys reach inns (new, high): top next work. See `backlog/T-057-passerby-path-to-inn.md`.
-- T-045 clear early-game goal (high): next after T-057.
+- T-045 clear early-game goal (high): top next work. See `backlog/T-045-clear-early-game-goal.md`.
+- Manual play pass of T-057 by the Director after the next release.
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 
 ## Owner
 
-- Active builder: none. T-043 is in `done/`. Next builder owns T-057.
+- Active builder: none. T-057 is in `done/`. Next builder owns T-045.
