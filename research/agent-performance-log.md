@@ -117,6 +117,22 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 0
   Notes: T-060 contract v2 co-signed (F10 Help key, H is Housing). Local smoke raced with the open game window on save_0 (autosave); verify used a separate APPDATA folder. Same-context review.
 
+- Date: 2026-12-21
+  Branch / PR: feat/economy-feedback-loop (#12, royaume-game)
+  Tasks: T-047 economy feedback loop (slices 1 and 2)
+  Smoke: SMOKE PASS (19 markers)
+  Perf: 3.67 ms (1 run; limit 5.0 ms)
+  Rework rounds: 0
+  Notes: stock display, low-stock alerts, warning markers, hover cause; merged 1735c8c. Same-context review.
+
+- Date: 2026-12-22
+  Branch / PR: feat/3d-gamespace-conversion (#13, royaume-game); docs/t070-agenda-board-design (royaume-hub)
+  Tasks: T-070 3D conversion first commit; hub board check, next agenda, T-070 design note
+  Smoke: SMOKE PASS
+  Perf: 3.8669 ms (1 run; limit 5.0 ms)
+  Rework rounds: 0
+  Notes: rebased the 3D branch onto main 1735c8c (force-with-lease) to drop duplicate T-047 commits. First smoke run failed while four game windows were open (save race); rerun passed.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).

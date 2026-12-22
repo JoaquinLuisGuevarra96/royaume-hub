@@ -4,22 +4,20 @@
 
 - Game version: 0.2.0 in `royaume-game` (release-please). The old 0.3.0 release PR #5 was on the combined repo and was not merged before archive.
 - Repo split done (T-041): `royaume-game`, `royaume-hub`, `royaume-wiki`. Old `Royaume` repo archived.
-- Smoke test: PASS. Perf benchmark: about 1.35 ms (1 run).
+- Smoke test: PASS. Perf benchmark: 3.08 to 3.87 ms (limit 5.0 ms, runs 2026-12-22).
 - Playability: below the Director's standard. Windows packaging is parked far away until the game is playable.
 - Repository cleanup in progress: removed `wiki/`, `state/`, `.githooks/`; fixed `.gitignore`; revised README.
 
 ## Next Agenda
 
-Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after that.
+Window: the next 2 to 4 sessions (set 2026-12-22). A new agenda is drafted after that.
 
-- T-044 inn rework v2: done (PR #1 in royaume-game, smoke PASS). See `done/T-044-inn-rework-v2.md`.
-- T-043 playability review: done (2026-12-21). Director confirmed the definition of "playable". Ranked gaps: T-057 (blocker), T-045. See `done/T-043-playability-review.md`.
-- T-057 passerbys reach inns: done (2026-12-21, PR #3 in royaume-game, merged 6880830). Smoke PASS (T-057 AC-1 to AC-7), perf 3.2123 ms (1 run). See `done/T-057-passerby-path-to-inn.md`.
-- Speed fix + UI clarity: done (2026-12-21, PR #4 in royaume-game, merged b04a419). T-058 camera rotation with Q/E, T-049 speed scales the simulation, T-059 remove zoning for now, T-060 clear UI and controls (Help on F10). Smoke PASS (19 markers), perf 3.15 to 3.93 ms (5 runs). See `done/`.
-- Play session 2 notes: `inbox/2026-12-21-play-session-2.md`. Later: T-045 early-game goal, T-061 passerby flow factors, T-062 macro/micro view design.
-- New (2026-12-21): T-063 buildings side tab, T-064 playability polish pass (UI feedback after PR #5).
-- T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). See `research/agent-performance-log.md`.
-- Not in this window: Windows packaging (T-040, parked), inn rework v2, per-resident depth, environmental events.
+- T-070 finish (3D conversion, feat session): code merged in royaume-game (PR #13, c9f0767). Design note: `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
+- Play session 3 on the new main: Director plays and writes notes to `inbox/`. Check the 3D view, T-047 warning markers, Q/E view turn, and the manual checks in done/T-045, T-046, T-061, T-063 and T-064.
+- T-062 macro and micro view design (high): update `docs/MACRO_MICRO_VIEW.md` with the 3D camera decision; design only.
+- High-priority fix from the play notes, or T-048 save and load reliability (high).
+- T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). Keep logging one entry per session (see `research/agent-performance-log.md`).
+- Not in this window: Windows packaging (T-040, parked), T-051 economy balance, T-065 per-building stock slice 2, medium and low backlog tickets.
 
 ## Future Agenda
 
@@ -27,7 +25,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - Per-resident tracking and demographics depth.
 - Environmental events (Phase 14, future distant version).
 - Windows packaging (T-040): parked far away. Do not start until the Director says the game is playable. No timeline.
-- New backlog (2026-12-21 brainstorm): building warning markers (T-047), per-building stock (T-065), resident wants and hover info (T-053), weather, climate and seasons (T-054), pause-and-plan mode (T-066), save slot previews (T-048), demolish buildings (T-067), daily event log (T-068), mouse camera controls (T-069), 3D gamespace conversion (T-070, feat session in progress on feat/3d-gamespace-conversion).
+- New backlog (2026-12-21 brainstorm): per-building stock (T-065), resident wants and hover info (T-053), weather, climate and seasons (T-054), pause-and-plan mode (T-066), save slot previews (T-048), demolish buildings (T-067), daily event log (T-068), mouse camera controls (T-069), 3D gamespace conversion (T-070, code merged in PR #13).
 - New backlog (2026-12-21 second brainstorm): auto-pause on alert (T-071), road access preview (T-072), restore camera on load (T-073).
 
 ## Open Decisions
@@ -51,6 +49,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 ## Recent Sessions
 
+- 2026-12-22: AGENDA_ACCEPTED (Director): window for the next 2 to 4 sessions: finish T-070 (3D conversion: design note, PR, merge), play session 3 on the new main, T-062 macro and micro view design, one high-priority fix or T-048 save and load reliability, plus the board check. Branches: feat/3d-gamespace-conversion (royaume-game PR #13) and docs/t070-agenda-board-design (royaume-hub).
+- 2026-12-22: Board check: moved T-045, T-046, T-061, T-063 and T-064 to `done/` (game code in main from PRs #6 to #11; manual checks pending). Added T-070 design note `docs/THREE_D_GAMESPACE.md`; royaume-game PR #13 merged c9f0767.
 - 2026-12-22: T-070 3D gamespace conversion (feat session, Director decision) committed in royaume-game on feat/3d-gamespace-conversion: faf4497 converts grid, camera and actors to 3D, rebased on main 1735c8c. Smoke PASS, perf PASS (3.87 ms, limit 5.0). No PR yet; next session continues T-070.
 - 2026-12-21: T-047 economy feedback loop completed in royaume-game (feat/economy-feedback-loop, PR #12 squash-merged 1735c8c): slice 1 floating +coins (febf313), slice 2 stock display, low-stock alerts, warning markers and hover cause (ad6c568). Smoke PASS (19 markers), perf 3.67 ms (limit 5.0). Review: same-context. T-047 moved to done/. Terminal state: Complete. Stop code: CONSENSUS.
 - 2026-12-21: AGENDA_ACCEPTED (Director): Option A, finish T-047 economy feedback loop. Locked goal: complete T-047 (show per-good stock, warn when a good runs out, warning marker above affected buildings, explain cause on hover), building on the T-047 first slice (floating +coins, committed febf313). Scope: royaume-game code + hub backlog/housekeeping. Predicted bump: minor (feat). Branch: feat/economy-feedback-loop (in royaume-game). Hold: none predicted. State note: state/ is not used in this repo (removed in cleanup); session log lives in this file. Board note: T-045, T-046 and T-061 appear implemented in game but are not in done/; not in this session's scope unless amended.

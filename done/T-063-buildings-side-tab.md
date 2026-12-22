@@ -1,7 +1,7 @@
 # T-063: Buildings menu as a side tab
 
 Priority: medium
-Status: backlog
+Status: done
 
 ## Goal
 
@@ -15,9 +15,9 @@ Make the Buildings menu easier to use and less cramped, either by turning it int
 
 ## Acceptance criteria
 
-- [ ] The Buildings menu is easy to scan and use without scrolling through Actions.
-- [ ] The Tech panel never overlaps the Buildings menu.
-- [ ] A new player can find a building and place it without help.
+- [x] The Buildings menu is easy to scan and use without scrolling through Actions.
+- [x] The Tech panel never overlaps the Buildings menu.
+- [x] A new player can find a building and place it without help.
 
 ## Verify
 
@@ -27,3 +27,6 @@ Make the Buildings menu easier to use and less cramped, either by turning it int
 
 - Rank: next UI pass after T-060.
 - Keep the keyboard shortcuts (I, V, M, H, G, L, J) working.
+- Built 2026-12-21 in `royaume-game` on `feat/buildings-side-tabs` (PR #6, merged 8ac0229; commit 89c21b1).
+- Changes: the Build menu now has two tabs, Buildings and Actions, so Buildings are easy to scan; the Tech panel sits to the right of the Build menu.
+- Manual check pending: place three buildings in under 30 seconds without help (play session 3).

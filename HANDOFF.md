@@ -13,21 +13,21 @@ At session start, give the Director a short project state summary before the age
 ## Half-finished
 
 - (none)
-- T-047 economy feedback loop done (slices 1 and 2) and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
-- T-070 3D conversion committed on feat/3d-gamespace-conversion in royaume-game (faf4497, rebased on main); no PR yet, next session continues. Manual visual check of the 3D scene pending.
+- T-047 economy feedback loop done and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
+- T-070 3D conversion merged (royaume-game PR #13, commit c9f0767). Design note `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
 
 ## Next
 
-Next agenda window: the next 2 to 4 sessions (see TODO.md).
+Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 
-- New backlog tickets: T-071 auto-pause on alert, T-072 road access preview, T-073 restore camera on load.
-
-- Speed fix + UI clarity is done: T-058, T-049, T-059, T-060 in `done/` (PR #4 in royaume-game, merged b04a419).
-- Manual play pass after the next release: Director checks Q/E turn the view, speed 2x/4x speeds up passers and spawning, zoning is gone, Help on F10, hover building info, and the smaller top bar.
-- Next work options (Director to pick): T-045 clear early-game goal (high), or start the T-062 design for macro grid view and micro detailed view (high, design first).
-- Later: T-061 passerby flow factors (time of day, weather).
+- Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; if accepted, move T-070 to `done/`.
+- Play session 3 on the new main. Notes go to `inbox/`.
+- T-062 macro and micro view design (update `docs/MACRO_MICRO_VIEW.md`, design only).
+- Then one high-priority fix from the play notes, or T-048 save and load reliability.
+- Board check done 2026-12-22: T-045, T-046, T-061, T-063 and T-064 moved to `done/`; manual checks pending in play session 3.
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`.
+- Later: T-051 economy balance, T-065 per-building stock slice 2, T-071 to T-073, T-050, T-053, T-054, T-066, T-067, T-068, T-069.
 
 ## Owner
 
