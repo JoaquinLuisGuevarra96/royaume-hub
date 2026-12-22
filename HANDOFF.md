@@ -13,7 +13,8 @@ At session start, give the Director a short project state summary before the age
 ## Half-finished
 
 - (none)
-- T-047 first slice done in royaume-game (floating +coins text). Full T-047 and other backlog tickets remain open.
+- T-047 economy feedback loop done (slices 1 and 2) and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
+- T-070 3D conversion committed on feat/3d-gamespace-conversion in royaume-game (faf4497, rebased on main); no PR yet, next session continues. Manual visual check of the 3D scene pending.
 
 ## Next
 

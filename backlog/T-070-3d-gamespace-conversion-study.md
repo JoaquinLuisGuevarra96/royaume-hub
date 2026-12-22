@@ -1,7 +1,7 @@
 # T-070: 3D gamespace conversion study
 
 Priority: low
-Status: backlog
+Status: in progress (feat session; first commit on feat/3d-gamespace-conversion in royaume-game)
 
 ## Goal
 
@@ -26,5 +26,7 @@ Study converting the 2D gamespace to a true 3D world for the 2.5D plan.
 
 ## Notes
 
-- Design only. No code in this ticket.
+- Director decision (2026-12-22): T-070 runs as a feat session, not a spike.
+- Work started (2026-12-22): royaume-game commit faf4497 on feat/3d-gamespace-conversion converts grid, camera and actors to 3D (rebased on main 1735c8c). Smoke PASS, perf PASS (3.87 ms). No PR yet.
+- Design note and Director accept/reject of the approach are still open.
 - Related: T-062, T-058, T-069.
