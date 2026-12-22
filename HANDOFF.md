@@ -14,13 +14,13 @@ At session start, give the Director a short project state summary before the age
 
 - (none)
 - T-047 economy feedback loop done and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
-- T-070 3D conversion is in PR #13 (feat/3d-gamespace-conversion, commit faf4497 on main 1735c8c). Design note `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
+- T-070 3D conversion merged (royaume-game PR #13, commit c9f0767). Design note `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
 
 ## Next
 
 Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 
-- Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; merge PR #13 when green.
+- Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; if accepted, move T-070 to `done/`.
 - Play session 3 on the new main. Notes go to `inbox/`.
 - T-062 macro and micro view design (update `docs/MACRO_MICRO_VIEW.md`, design only).
 - Then one high-priority fix from the play notes, or T-048 save and load reliability.
