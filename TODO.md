@@ -27,7 +27,7 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 - Per-resident tracking and demographics depth.
 - Environmental events (Phase 14, future distant version).
 - Windows packaging (T-040): parked far away. Do not start until the Director says the game is playable. No timeline.
-- New backlog (2026-12-21 brainstorm): building warning markers (T-047), per-building stock (T-065), resident wants and hover info (T-053), weather, climate and seasons (T-054), pause-and-plan mode (T-066), save slot previews (T-048), demolish buildings (T-067), daily event log (T-068), mouse camera controls (T-069), 3D gamespace conversion study (T-070).
+- New backlog (2026-12-21 brainstorm): building warning markers (T-047), per-building stock (T-065), resident wants and hover info (T-053), weather, climate and seasons (T-054), pause-and-plan mode (T-066), save slot previews (T-048), demolish buildings (T-067), daily event log (T-068), mouse camera controls (T-069), 3D gamespace conversion (T-070, feat session in progress on feat/3d-gamespace-conversion).
 - New backlog (2026-12-21 second brainstorm): auto-pause on alert (T-071), road access preview (T-072), restore camera on load (T-073).
 
 ## Open Decisions
@@ -51,7 +51,8 @@ Window: the next 2 to 4 sessions (set 2026-12-20). A new agenda is drafted after
 
 ## Recent Sessions
 
-- 2026-12-21: T-047 economy feedback loop completed in royaume-game (feat/economy-feedback-loop, PR pending): slice 1 floating +coins (febf313), slice 2 stock display, low-stock alerts, warning markers and hover cause (ad6c568). Smoke PASS (19 markers), perf 3.67 ms (limit 5.0). Review: same-context. T-047 moved to done/. Terminal state: pending merge. Stop code: CONSENSUS.
+- 2026-12-22: T-070 3D gamespace conversion (feat session, Director decision) committed in royaume-game on feat/3d-gamespace-conversion: faf4497 converts grid, camera and actors to 3D, rebased on main 1735c8c. Smoke PASS, perf PASS (3.87 ms, limit 5.0). No PR yet; next session continues T-070.
+- 2026-12-21: T-047 economy feedback loop completed in royaume-game (feat/economy-feedback-loop, PR #12 squash-merged 1735c8c): slice 1 floating +coins (febf313), slice 2 stock display, low-stock alerts, warning markers and hover cause (ad6c568). Smoke PASS (19 markers), perf 3.67 ms (limit 5.0). Review: same-context. T-047 moved to done/. Terminal state: Complete. Stop code: CONSENSUS.
 - 2026-12-21: AGENDA_ACCEPTED (Director): Option A, finish T-047 economy feedback loop. Locked goal: complete T-047 (show per-good stock, warn when a good runs out, warning marker above affected buildings, explain cause on hover), building on the T-047 first slice (floating +coins, committed febf313). Scope: royaume-game code + hub backlog/housekeeping. Predicted bump: minor (feat). Branch: feat/economy-feedback-loop (in royaume-game). Hold: none predicted. State note: state/ is not used in this repo (removed in cleanup); session log lives in this file. Board note: T-045, T-046 and T-061 appear implemented in game but are not in done/; not in this session's scope unless amended.
 
 - 2026-12-21: Implemented T-047 first slice in royaume-game (floating +coins text at the building on a visit); added backlog tickets T-065 to T-073; updated TODO.md and HANDOFF.md. Smoke PASS.
