@@ -133,6 +133,14 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 0
   Notes: rebased the 3D branch onto main 1735c8c (force-with-lease) to drop duplicate T-047 commits. First smoke run failed while four game windows were open (save race); rerun passed.
 
+- Date: 2026-12-23
+  Branch / PR: feat/save-load-reliability (#20, royaume-game); docs/t048-session-close (royaume-hub)
+  Tasks: T-048 save and load reliability; refactor/code-quality leftovers pushed as royaume-game PR #19 (not merged, nothing discarded)
+  Smoke: SMOKE PASS (T-048 AC-1 to AC-4, all existing markers)
+  Perf: 3.4102 and 3.8408 ms (2 runs; limit 5.0 ms)
+  Rework rounds: 1 (low review finding: Save/Load and Help panels overlapped; fixed in 3587643)
+  Notes: same-context review; gate rerun passed all 6 contract commands; contract v1 co-signed.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).
