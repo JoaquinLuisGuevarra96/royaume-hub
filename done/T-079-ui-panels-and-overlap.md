@@ -1,7 +1,7 @@
 # T-079: UI panels, layout and overlap fixes
 
 Priority: high
-Status: backlog
+Status: done
 
 ## Goal
 
