@@ -10,6 +10,7 @@ At session start, give the Director a short project state summary before the age
 - Smarter project management: added this file and the backlog/inbox/done board.
 - Repo split into royaume-game, royaume-hub and royaume-wiki (T-041). Old Royaume repo archived.
 - T-048 save and load reliability (royaume-game PR #20, 5d0fb4b): F5 Save/Load panel with 3 slots and previews, clear load errors, autosave to the current slot.
+- T-062 macro and micro view design accepted 2026-12-23 (`docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23).
 
 ## Half-finished
 
@@ -24,7 +25,7 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 
 - Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; if accepted, move T-070 to `done/`.
 - Play session 3 on the new main. Notes go to `inbox/`.
-- T-062 macro and micro view design updated 2026-12-23 (royaume-hub PR #23, `docs/MACRO_MICRO_VIEW.md`); waits Director accept/reject, then move to `done/`.
+- T-062 macro and micro view design accepted 2026-12-23 and moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). The first code slice (View inside on the inn) needs a new ticket.
 - T-048 done 2026-12-23 (royaume-game PR #20, 5d0fb4b); manual check pending in play session 3.
 - Then one high-priority fix from the play notes.
 - Board check done 2026-12-22: T-045, T-046, T-061, T-063 and T-064 moved to `done/`; manual checks pending in play session 3.
