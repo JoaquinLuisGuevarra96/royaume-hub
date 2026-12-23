@@ -1,7 +1,9 @@
 # T-076: Contextual per-building actions
 
+Built 2026-12-23 in `royaume-game` on `feat/contextual-per-building-actions` (PR #27, squash-merged f72eb56).
+
 Priority: high
-Status: backlog
+Status: done
 
 ## Goal
 
