@@ -1,0 +1,86 @@
+{
+  "id": "T-081",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Fix restocking: restock every inn (not just the first), charge coins only when stock is added, and let a single inn be restocked by cell. The O key and the Restock Inn button keep using the same function.",
+  "refs": [
+    "royaume-hub/backlog/T-081-restock-all-inns.md",
+    "royaume-hub/inbox/2026-12-23-play-session-4.md"
+  ],
+  "context_refs": [
+    "royaume-hub/backlog/T-081-restock-all-inns.md",
+    "royaume-hub/docs/ORCHESTRATION.md"
+  ],
+  "constraints": [
+    "no new dependencies",
+    "GDScript only",
+    "no new art, texture or icon files",
+    "keep all existing smoke markers and SMOKE PASS",
+    "performance benchmark stays at or below 5.0 ms",
+    "verify commands run from the royaume-game repo root",
+    "restock_inn() with no arguments keeps working for the O key and the button"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "restock_inn() with no arguments restocks every inn: each inn gains the restock amount of ale and food, and money decreases by 20 per inn that received stock.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-081 AC-1 PASS\"'"
+    },
+    {
+      "id": "AC-2",
+      "statement": "restock_inn(cell) restocks only that inn. When the inn is at the stock cap for both ale and food, the call returns false and money is not changed.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-081 AC-2 PASS\"'"
+    },
+    {
+      "id": "AC-3",
+      "statement": "Two inns can be restocked one at a time by cell: calling restock_inn(cell1) then restock_inn(cell2) restocks each inn separately and charges 20 per inn.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-081 AC-3 PASS\"'"
+    },
+    {
+      "id": "AC-4",
+      "statement": "When an inn has one good at the cap but room for the other, restock adds the good with room and charges 20. When an inn has no room for either good, the call returns false and money is not changed.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-081 AC-4 PASS\"'"
+    },
+    {
+      "id": "AC-5",
+      "statement": "smoke.gd prints T-081 AC-1 to AC-4 PASS, all existing smoke markers, and SMOKE PASS.",
+      "verify": "bash -c 'out=$(\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1); i=1; while [ $i -le 4 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-081 AC-$i PASS\" || exit 1; i=$((i+1)); done; printf \"%s\\n\" \"$out\" | grep -qx \"SMOKE PASS\"'"
+    },
+    {
+      "id": "AC-6",
+      "statement": "The performance benchmark prints PERF PASS.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/perf.gd 2>&1 | grep -q \"PERF PASS\"'"
+    }
+  ],
+  "out_of_scope": [
+    "per-building hover or selection UI (T-076)",
+    "changing the restock amount or cost",
+    "new art or icons",
+    "changing the save format"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a change to a file outside artifact_paths",
+    "needs new art files",
+    "needs a save format change"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-freebuff",
+      "at": "2026-12-23T10:40:47Z",
+      "digest": "sha256:f8c1ca559ea32fdb2d2b32206b7a617500464c3bab13c974120ff4d7110746ed"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-23T10:41:00Z",
+      "digest": "sha256:f8c1ca559ea32fdb2d2b32206b7a617500464c3bab13c974120ff4d7110746ed"
+    }
+  ]
+}
