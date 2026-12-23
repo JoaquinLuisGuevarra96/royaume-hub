@@ -17,7 +17,7 @@ At session start, give the Director a short project state summary before the age
 - T-047 economy feedback loop done and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
 - T-070 3D conversion merged (royaume-game PR #13, commit c9f0767). Design note `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
 - T-048 merged; manual check in play session 3: save and load work; entities do not return to initial positions.
-- T-074 zoom to screen center: ticket and contract v1 planner-signed (`backlog/T-074.contract.json`); waits for Director co-sign before build.
+- T-074 zoom to screen center: contract v1 co-signed (`backlog/T-074.contract.json`); build in progress on `fix/zoom-to-screen-center`.
 
 ## Next
 
