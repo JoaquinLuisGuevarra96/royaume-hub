@@ -1,7 +1,9 @@
 # T-051: Economy balance
 
+Built 2026-12-23 in `royaume-game` on `feat/economy-balance` (PR #34, squash-merged). Change: starting money 100 to 200. Manual 10-minute play check still recommended.
+
 Priority: high
-Status: backlog
+Status: done
 
 ## Goal
 
