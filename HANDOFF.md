@@ -19,7 +19,8 @@ At session start, give the Director a short project state summary before the age
 - T-047 economy feedback loop done and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
 - T-070 3D conversion merged (royaume-game PR #13, commit c9f0767). Design note `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
 - T-048 merged; manual check in play session 3: save and load work; entities do not return to initial positions.
-- T-075 view inside the inn (T-062 slice 1): done and merged (royaume-game PR #22, 8825a0f); ticket in `done/T-075-view-inside-inn.md`. Manual check pending: in the game window, point at the inn and press Enter; check the micro panel values; press Escape to return; hover a house or empty ground and press Enter to see the note.
+- T-075 view inside the inn (T-062 slice 1): done and merged (royaume-game PR #22, 8825a0f); ticket in `done/T-075-view-inside-inn.md`. Manual check pending.
+- T-081 restock all inns: done and merged (royaume-game PR #24, 6298a73); ticket in `done/T-081-restock-all-inns.md`. restock_inn() now takes an optional cell; no-arg restocks all inns; per-inn via cell; no charge at cap.
 
 ## Next
 
@@ -27,7 +28,7 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 
 - Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; if accepted, move T-070 to `done/`.
 - Play session 3 notes are partial: `inbox/2026-12-23-play-session-3.md`. T-070 accept/reject and several manual checks still wait on Director.
-- Next session: pick from the play session 4 backlog (`inbox/2026-12-23-play-session-4.md`). High bugs: T-080 passerbys clip behind buildings, T-081 restock inns, T-079 UI panels and overlap/clipping. Larger items: T-076 contextual per-building actions, T-077 placement hologram, T-078 building info panel. Then T-082 to T-085.
+- Next session: pick from the play session 4 backlog (`inbox/2026-12-23-play-session-4.md`). High bugs left: T-080 passerbys clip behind buildings, T-079 UI panels and overlap/clipping. Larger items: T-076 contextual per-building actions, T-077 placement hologram, T-078 building info panel. Then T-082 to T-085.
 - Next play session on main 8825a0f: T-075 manual micro view check, plus the still open checks (T-061 passerby rate, T-063 build 3 buildings, Q/E turn and 3D view) and T-070 design note accept/reject.
 - T-062 macro and micro view design accepted 2026-12-23 and moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). First code slice is T-075 (see Half-finished).
 - T-048 done 2026-12-23 (royaume-game PR #20, 5d0fb4b); manual check pending in play session 3.

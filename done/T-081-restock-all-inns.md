@@ -1,7 +1,9 @@
 # T-081: Restock inns: not only the first inn, no charge at stock cap
 
 Priority: high
-Status: backlog
+Status: done
+
+Built 2026-12-23 in `royaume-game` on `feat/restock-all-inns` (PR #24, squash-merged 6298a73).
 
 ## Goal
 
