@@ -26,6 +26,7 @@ At session start, give the Director a short project state summary before the age
 - T-076 contextual per-building actions: done and merged (royaume-game PR #27, f72eb56); ticket in `done/T-076-contextual-per-building-actions.md`. Per-inn state (level, rooms, occupied, appeal), contextual panel on hover, micro view uses per-inn values.
 - T-077 placement hologram: done and merged (royaume-game PR #28); ticket in `done/T-077-building-placement-hologram.md`. Green/red hologram follows cursor in build mode with reason line.
 - T-078 building info panel: done and merged (royaume-game PR #29); ticket in `done/T-078-building-info-panel.md`. Hover info panel with title, grouped rows, Enter hint, wraps text.
+- T-082 goal clarity: done and merged (royaume-game PR #30); ticket in `done/T-082-goal-clarity-after-tutorial.md`. Goal and next-step panel with concrete action hint.
 
 ## Next
 
@@ -33,7 +34,7 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 
 - Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; if accepted, move T-070 to `done/`.
 - Play session 3 notes are partial: `inbox/2026-12-23-play-session-3.md`. T-070 accept/reject and several manual checks still wait on Director.
-- Next session: pick from the play session 4 backlog (`inbox/2026-12-23-play-session-4.md`). High bugs left: none (T-079 done). Larger items: T-082 to T-085.
+- Next session: pick from the play session 4 backlog (`inbox/2026-12-23-play-session-4.md`). High bugs left: none (T-079 done). Larger items: T-083 to T-085.
 - Next play session on main 8825a0f: T-075 manual micro view check, plus the still open checks (T-061 passerby rate, T-063 build 3 buildings, Q/E turn and 3D view) and T-070 design note accept/reject.
 - T-062 macro and micro view design accepted 2026-12-23 and moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). First code slice is T-075 (see Half-finished).
 - T-048 done 2026-12-23 (royaume-game PR #20, 5d0fb4b); manual check pending in play session 3.

@@ -1,7 +1,9 @@
 # T-082: Goal clarity after the tutorial
 
+Built 2026-12-23 in `royaume-game` on `feat/goal-clarity` (PR #30, squash-merged).
+
 Priority: high
-Status: backlog
+Status: done
 
 ## Goal
 
