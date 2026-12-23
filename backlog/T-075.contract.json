@@ -90,6 +90,12 @@
       "agent": "planner-freebuff",
       "at": "2026-12-23T09:25:58Z",
       "digest": "sha256:6f3a2b6c369d3a36490b8d37cdae7c02dbd2c5c74cb4bbbe7d42f2aee466714c"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-23T09:35:13Z",
+      "digest": "sha256:6f3a2b6c369d3a36490b8d37cdae7c02dbd2c5c74cb4bbbe7d42f2aee466714c"
     }
   ]
 }
