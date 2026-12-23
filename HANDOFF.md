@@ -9,12 +9,14 @@ At session start, give the Director a short project state summary before the age
 - Project cleanup: removed wiki/, state/, broken .githooks/. Fixed .gitignore. Revised README. Merged PR #58.
 - Smarter project management: added this file and the backlog/inbox/done board.
 - Repo split into royaume-game, royaume-hub and royaume-wiki (T-041). Old Royaume repo archived.
+- T-048 save and load reliability (royaume-game PR #20, 5d0fb4b): F5 Save/Load panel with 3 slots and previews, clear load errors, autosave to the current slot.
 
 ## Half-finished
 
 - (none)
 - T-047 economy feedback loop done and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
 - T-070 3D conversion merged (royaume-game PR #13, commit c9f0767). Design note `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
+- T-048 merged; manual check pending in play session 3 (save, reload, town unchanged; broken slot shows the error).
 
 ## Next
 
@@ -23,7 +25,8 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 - Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; if accepted, move T-070 to `done/`.
 - Play session 3 on the new main. Notes go to `inbox/`.
 - T-062 macro and micro view design (update `docs/MACRO_MICRO_VIEW.md`, design only).
-- Then one high-priority fix from the play notes, or T-048 save and load reliability.
+- T-048 done 2026-12-23 (royaume-game PR #20, 5d0fb4b); manual check pending in play session 3.
+- Then one high-priority fix from the play notes.
 - Board check done 2026-12-22: T-045, T-046, T-061, T-063 and T-064 moved to `done/`; manual checks pending in play session 3.
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`.
