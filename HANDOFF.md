@@ -18,7 +18,7 @@ At session start, give the Director a short project state summary before the age
 - T-047 economy feedback loop done and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
 - T-070 3D conversion merged (royaume-game PR #13, commit c9f0767). Design note `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
 - T-048 merged; manual check in play session 3: save and load work; entities do not return to initial positions.
-- T-075 view inside the inn (T-062 slice 1): ticket `backlog/T-075-view-inside-inn.md` and contract v1 `backlog/T-075.contract.json` written, planner-signed (digest sha256:6f3a2b6c369d3a36490b8d37cdae7c02dbd2c5c74cb4bbbe7d42f2aee466714c). Waits for Director co-sign. Bump: minor (feat), branch `feat/view-inside-inn` in royaume-game.
+- T-075 view inside the inn (T-062 slice 1): contract v1 co-signed by the Director 2026-12-23 (digest sha256:6f3a2b6c369d3a36490b8d37cdae7c02dbd2c5c74cb4bbbe7d42f2aee466714c, `backlog/T-075.contract.json`). Build on `feat/view-inside-inn` in royaume-game. Bump: minor (feat).
 
 ## Next
 
