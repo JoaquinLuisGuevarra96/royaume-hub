@@ -1,0 +1,70 @@
+{
+  "id": "T-080",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Fix passerbys clipping behind buildings: set alpha cut on passerby and building sprites so depth sorting puts the passerby in front.",
+  "refs": [
+    "royaume-hub/backlog/T-080-passerbys-clip-behind-buildings.md",
+    "royaume-hub/inbox/2026-12-23-play-session-4.md"
+  ],
+  "context_refs": [
+    "royaume-hub/backlog/T-080-passerbys-clip-behind-buildings.md",
+    "royaume-hub/docs/ORCHESTRATION.md"
+  ],
+  "constraints": [
+    "no new dependencies",
+    "GDScript only",
+    "no new art, texture or icon files",
+    "keep all existing smoke markers and SMOKE PASS",
+    "performance benchmark stays at or below 5.0 ms",
+    "verify commands run from the royaume-game repo root"
+  ],
+  "artifact_paths": [
+    "game/scripts/passerby.gd",
+    "game/scripts/grid_map.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "Passerby sprites use alpha cut (ALPHA_CUT_DISCARD) and building sprites use alpha cut, so depth sorting puts passerbys in front of buildings.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-080 AC-1 PASS\"'"
+    },
+    {
+      "id": "AC-2",
+      "statement": "smoke.gd prints T-080 AC-1 PASS, all existing smoke markers, and SMOKE PASS.",
+      "verify": "bash -c 'out=$(\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1); printf \"%s\\n\" \"$out\" | grep -qx \"T-080 AC-1 PASS\" || exit 1; printf \"%s\\n\" \"$out\" | grep -qx \"SMOKE PASS\"'"
+    },
+    {
+      "id": "AC-3",
+      "statement": "The performance benchmark prints PERF PASS.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/perf.gd 2>&1 | grep -q \"PERF PASS\"'"
+    }
+  ],
+  "out_of_scope": [
+    "changing sprite positions or sizes",
+    "new art files",
+    "changing the camera",
+    "manual visual verification at each yaw (recorded as manual check)"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a change to a file outside artifact_paths",
+    "needs new art files"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-freebuff",
+      "at": "2026-12-23T11:00:00Z",
+      "digest": "sha256:e61ffe3b3cfec6c098b20294b7fb3889cca20f884f65b345b975c1bace5cf1f5"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-23T11:00:00Z",
+      "digest": "sha256:e61ffe3b3cfec6c098b20294b7fb3889cca20f884f65b345b975c1bace5cf1f5"
+    }
+  ]
+}

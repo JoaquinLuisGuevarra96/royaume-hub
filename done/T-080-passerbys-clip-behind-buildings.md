@@ -1,7 +1,9 @@
 # T-080: Passerbys clip behind buildings
 
 Priority: high
-Status: backlog
+Status: done
+
+Built 2026-12-23 in `royaume-game` on `feat/passerby-alpha-cut` (PR #25, squash-merged 1442b29).
 
 ## Goal
 
