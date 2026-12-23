@@ -29,6 +29,7 @@ At session start, give the Director a short project state summary before the age
 - T-082 goal clarity: done and merged (royaume-game PR #30); ticket in `done/T-082-goal-clarity-after-tutorial.md`. Goal and next-step panel with concrete action hint.
 - T-083 stock labels and warning markers: done and merged (royaume-game PR #31); ticket in `done/T-083-stock-labels-warning-markers.md`. Warning markers now stay above buildings at any zoom/yaw.
 - T-084 save/load entity positions: done and merged (royaume-game PR #32); ticket in `done/T-084-save-load-entity-positions.md`. Director decision: passerbys reset on load; residents saved and restored.
+- T-085 residency rule conflict: done and merged (royaume-game PR #33); ticket in `done/T-085-residency-rule-conflict.md`. Director decision: Town Hall required for new residents.
 
 ## Next
 
@@ -36,7 +37,7 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 
 - Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; if accepted, move T-070 to `done/`.
 - Play session 3 notes are partial: `inbox/2026-12-23-play-session-3.md`. T-070 accept/reject and several manual checks still wait on Director.
-- Next session: pick from the play session 4 backlog (`inbox/2026-12-23-play-session-4.md`). High bugs left: none (T-079 done). Larger items: T-085.
+- Next session: play session 4 backlog cleared except T-051 (economy balance, high, manual).
 - Next play session on main 8825a0f: T-075 manual micro view check, plus the still open checks (T-061 passerby rate, T-063 build 3 buildings, Q/E turn and 3D view) and T-070 design note accept/reject.
 - T-062 macro and micro view design accepted 2026-12-23 and moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). First code slice is T-075 (see Half-finished).
 - T-048 done 2026-12-23 (royaume-game PR #20, 5d0fb4b); manual check pending in play session 3.
