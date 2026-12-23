@@ -1,7 +1,7 @@
 # T-065: Per-building stock
 
 Priority: medium
-Status: in progress (slice 1: data model + production chain + inn/tavern consumption + HUD + warnings + save/load)
+Status: in progress (slice 1 code is in main from PR #12 1735c8c; slice 2 not started, not in this window)
 
 ## Goal
 

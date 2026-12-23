@@ -4,18 +4,18 @@
 
 - Game version: 0.2.0 in `royaume-game` (release-please). The old 0.3.0 release PR #5 was on the combined repo and was not merged before archive.
 - Repo split done (T-041): `royaume-game`, `royaume-hub`, `royaume-wiki`. Old `Royaume` repo archived.
-- Smoke test: PASS. Perf benchmark: 3.08 to 3.87 ms (limit 5.0 ms, runs 2026-12-22).
+- Smoke test: PASS. Perf benchmark: 3.41 and 3.84 ms (limit 5.0 ms, runs 2026-12-23 on main 5d0fb4b).
 - Playability: below the Director's standard. Windows packaging is parked far away until the game is playable.
-- Repository cleanup in progress: removed `wiki/`, `state/`, `.githooks/`; fixed `.gitignore`; revised README.
+- Repository cleanup: done (removed `wiki/`, `state/`, `.githooks/`; fixed `.gitignore`; revised README).
 
 ## Next Agenda
 
 Window: the next 2 to 4 sessions (set 2026-12-22). A new agenda is drafted after that.
 
 - T-070 finish (3D conversion, feat session): code merged in royaume-game (PR #13, c9f0767). Design note: `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
-- Play session 3 on the new main: Director plays and writes notes to `inbox/`. Check the 3D view, T-047 warning markers, Q/E view turn, and the manual checks in done/T-045, T-046, T-061, T-063 and T-064.
+- Play session 3 on the new main (5d0fb4b): Director plays and writes notes to `inbox/`. Check the 3D view, T-047 warning markers and stock label, T-048 F5 save/load and broken slot error, Q/E view turn, and the manual checks in done/T-045, T-046, T-061, T-063 and T-064.
 - T-062 macro and micro view design (high): accepted by Director 2026-12-23; moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). Its first code slice needs a new ticket and a new agenda.
-- T-048 save and load reliability: done 2026-12-23 (royaume-game PR #20, 5d0fb4b). Manual check pending in play session 3. Remaining in window: a high-priority fix from the play notes, T-062 macro and micro view design, play session 3, finish T-070.
+- T-048 save and load reliability: done 2026-12-23 (royaume-game PR #20, 5d0fb4b). Manual check pending in play session 3. Remaining in window: play session 3, T-070 close-out, one high-priority fix from play notes, then T-062 slice 1 (new ticket T-074).
 - T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). Keep logging one entry per session (see `research/agent-performance-log.md`).
 - Not in this window: Windows packaging (T-040, parked), T-051 economy balance, T-065 per-building stock slice 2, medium and low backlog tickets.
 
