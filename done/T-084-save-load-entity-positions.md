@@ -1,7 +1,9 @@
 # T-084: Save and load entity positions
 
+Built 2026-12-23 in `royaume-game` on `feat/save-load-entity-positions` (PR #32, squash-merged). Director decision: passerbys reset on load; residents saved and restored.
+
 Priority: low
-Status: backlog
+Status: done
 
 ## Goal
 
