@@ -157,6 +157,14 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 0
   Notes: controlled; contract v1 co-signed; gate all 3 verify commands passed; same-context review, no findings; local tests used an isolated APPDATA folder because the game window was open; royaume-game PR #19 leftover not merged.
 
+- Date: 2026-12-23
+  Branch / PR: feat/view-inside-inn (#22, royaume-game); docs/t075-open-view-inside-inn (#31), docs/t075-cosign (#32), docs/t075-close-view-inside-inn (royaume-hub)
+  Tasks: T-075 view inside the inn (T-062 slice 1)
+  Smoke: SMOKE PASS (T-075 AC-1 to AC-5, all existing markers)
+  Perf: 3.53 to 4.06 ms (3 passing runs on the branch, limit 5.0 ms); earlier runs failed under high system load and main cdc43d7 failed in the same load window
+  Rework rounds: 0
+  Notes: controlled; contract v1 co-signed; gate all 7 verify commands passed; same-context review, no findings; the game window from the T-074 zoom check was closed before the perf runs; local tests used an isolated APPDATA folder while the window was open; royaume-game PR #19 leftover not merged.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).
