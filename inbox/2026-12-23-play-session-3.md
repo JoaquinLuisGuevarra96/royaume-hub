@@ -7,6 +7,11 @@ Status: partial. The Director sent notes while still playing. More notes may com
 - Zooming in/out is currently in respect to where the mouse is, which can be very confusing. It should just zoom in/out with respect to center of screen. Zoom feature still doesn't follow my vision that's similar to DST...
 - After one minute, I can have a general but not really clear vision that the goal of the game is to maybe expand my town and move up the tech tree/building levels. I can finish the tutorial. Stock labels and warning markers are not clear. F5 shows the Save/Load panel; saving and loading works, but the passerbys/entities don't return to their initial positions. I didn't test the passerby rate.
 
+## Zoom check after T-074 (2026-12-23, royaume-game main cdc43d7)
+
+- Director tested zoom in the game window: zoom stays centered on the screen center and ignores the mouse cursor. Result: pass (Director: excellent).
+- Future note from the Director: sprite resolution and quality should be better (added to `TODO.md` Future Agenda).
+
 ## Code findings (assistant, read-only)
 
 - Zoom focus: `camera.gd` `_zoom_by()` sets `_focus_target = _cursor_ground_point()`. The pivot moves to the ground point under the mouse cursor during zoom. That is why zoom is relative to the mouse. Fix direction: keep the pivot on the screen center (only ease the zoom size, do not move the pivot on zoom). The pitch still follows zoom size (30 to 60 degrees, linear).

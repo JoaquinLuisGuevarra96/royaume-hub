@@ -24,7 +24,7 @@ Zoom in and out around the screen center, not the mouse cursor.
 
 - Smoke: `SMOKE PASS` with `T-074 AC-1 PASS` and all existing markers.
 - Perf: `PERF PASS` on the gate rerun (4.7678 ms; local passing runs 4.2857 to 4.7678 ms; one outlier 5.1451 ms failed; limit 5.0 ms).
-- Manual: zoom in and out with the mouse at different screen points; the screen center stays on the same ground point. Pending in the next play session.
+- Manual: passed 2026-12-23. The Director tested zoom in the game window on main cdc43d7; the zoom stays centered on the screen center at different mouse points (Director: excellent).
 
 ## Notes
 
@@ -36,5 +36,5 @@ Zoom in and out around the screen center, not the mouse cursor.
 - Perf note: 6 local runs on the branch with the game window open: 4.7678, 4.2857, 4.4591, 4.3484, 4.2862 (PASS) and 5.1451 (FAIL, outlier); the exact AC-3 rerun passed.
 - Test environment note: local smoke and perf runs used an isolated APPDATA folder because the game window was open; this avoids a save-file race.
 - Leftover: `royaume-game` PR #19 (`refactor/code-quality`) is still open and not merged; the branch was left intact.
-- Manual check pending: zoom in and out with the mouse at different screen points; the screen center stays on the same ground point.
+- Manual check passed 2026-12-23 in the game window on main cdc43d7: zoom in and out with the mouse at different screen points keeps the screen center on the same ground point (Director confirmed).
 - Related: T-069 (mouse camera controls), T-073 (restore camera on load), T-070 (3D camera).

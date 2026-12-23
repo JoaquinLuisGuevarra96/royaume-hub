@@ -1,0 +1,95 @@
+{
+  "id": "T-075",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Add a micro view for the inn (first slice of T-062): pressing Enter on the inn under the mouse or the View inside action enters an inn interior view with live inn data and a close camera; Escape or Back to town returns to the exact macro camera view and macro UI; build mode is off in the micro view; save and load keep working and always open the macro view.",
+  "refs": [
+    "T-062 (accepted design, royaume-hub/docs/MACRO_MICRO_VIEW.md section 7)",
+    "royaume-hub/backlog/T-075-view-inside-inn.md"
+  ],
+  "context_refs": [
+    "royaume-hub/docs/MACRO_MICRO_VIEW.md",
+    "royaume-hub/backlog/T-075-view-inside-inn.md",
+    "royaume-hub/docs/THREE_D_GAMESPACE.md",
+    "royaume-hub/docs/ORCHESTRATION.md"
+  ],
+  "constraints": [
+    "no new dependencies",
+    "GDScript only",
+    "no new art, texture or icon files: use simple built-in shapes, colours, labels and existing sprites",
+    "the inn is the only interior in this slice",
+    "keep all existing smoke markers and SMOKE PASS",
+    "keep macro camera behavior and constants: zoom range 200 to 1200, step factor 0.85, ease-out over 0.22 s, pitch 30 to 60 degrees linear in zoom size, FOV 35 degrees, pan speed 400, Q/E yaw at 45-degree steps, zoom around the screen center (T-074)",
+    "save file format stays compatible with old saves and does not store the current view",
+    "performance benchmark stays at or below 5.0 ms",
+    "verify commands run from the royaume-game repo root"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/scripts/camera.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "Entering the inn micro view works for an inn cell: main.gd enter_micro_view(cell) returns true for an inn cell, is_micro_view() becomes true, and the micro panel is visible with the inn name, level, rooms and occupied beds, appeal, ale and food stock, income per visit and visitor count. The macro build menu, alert bar, stock label, goal label and tutorial hint are hidden. The camera moves to a close view aimed at the inn and stops taking pan, zoom and Q/E input. For a non-inn building (for example housing) or empty ground the call returns false, is_micro_view() stays false, and a short note says Nothing to see inside.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-075 AC-1 PASS\"'"
+    },
+    {
+      "id": "AC-2",
+      "statement": "Escape in the micro view, exit_micro_view() or the Back to town button returns to the macro view: is_micro_view() becomes false, the macro build menu, alert bar, stock label, goal label and tutorial hint are visible again, and the micro panel is hidden. The macro camera pivot, zoom size, zoom target and yaw are the same as before entry (within 0.01), and pan, zoom and Q/E input work again.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-075 AC-2 PASS\"'"
+    },
+    {
+      "id": "AC-3",
+      "statement": "Entering the micro view turns build mode off. Enter enters the micro view for the hovered inn and does nothing on empty ground or a non-inn building. In the micro view, Escape returns to the macro view and leaves build mode off. In the macro view, Escape still cancels build mode as before.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-075 AC-3 PASS\"'"
+    },
+    {
+      "id": "AC-4",
+      "statement": "Pause (P/Space), speed (1/2/4), money and inn stock use the same simulation in both views: while in the micro view, pause and speed changes act on the same TimeSystem, and a change to money or inn stock (ale, food) shows in the micro panel and in the macro hover info on the next frame.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-075 AC-4 PASS\"'"
+    },
+    {
+      "id": "AC-5",
+      "statement": "Save and load keep working from the macro view, and a load always opens the macro view at the default camera (pivot 768, 0, 512; zoom size 700; yaw 0), even when the save was made in the micro view: after load_game, is_micro_view() is false, the macro UI is visible and the camera is at the default state. The save format does not change.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-075 AC-5 PASS\"'"
+    },
+    {
+      "id": "AC-6",
+      "statement": "smoke.gd prints T-075 AC-1 to AC-5 PASS, all existing smoke markers (T-057 AC-1 to AC-7, T-058 AC-1, T-049 AC-1 to AC-3, T-059 AC-1 to AC-2, T-060 AC-1 to AC-5, T-048 AC-1 to AC-4, T-074 AC-1) and SMOKE PASS.",
+      "verify": "bash -c 'out=$(\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1); printf \"%s\\n\" \"$out\" | grep -qx \"T-075 AC-1 PASS\" || exit 1; printf \"%s\\n\" \"$out\" | grep -qx \"T-075 AC-2 PASS\" || exit 1; printf \"%s\\n\" \"$out\" | grep -qx \"T-075 AC-3 PASS\" || exit 1; printf \"%s\\n\" \"$out\" | grep -qx \"T-075 AC-4 PASS\" || exit 1; printf \"%s\\n\" \"$out\" | grep -qx \"T-075 AC-5 PASS\" || exit 1; i=1; while [ $i -le 7 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-057 AC-$i PASS\" || exit 1; i=$((i+1)); done; printf \"%s\\n\" \"$out\" | grep -qx \"T-058 AC-1 PASS\" || exit 1; i=1; while [ $i -le 3 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-049 AC-$i PASS\" || exit 1; i=$((i+1)); done; i=1; while [ $i -le 2 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-059 AC-$i PASS\" || exit 1; i=$((i+1)); done; i=1; while [ $i -le 5 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-060 AC-$i PASS\" || exit 1; i=$((i+1)); done; i=1; while [ $i -le 4 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-048 AC-$i PASS\" || exit 1; i=$((i+1)); done; printf \"%s\\n\" \"$out\" | grep -qx \"T-074 AC-1 PASS\" || exit 1; printf \"%s\\n\" \"$out\" | grep -qx \"SMOKE PASS\"'"
+    },
+    {
+      "id": "AC-7",
+      "statement": "The performance benchmark prints PERF PASS.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/perf.gd 2>&1 | grep -q \"PERF PASS\"'"
+    }
+  ],
+  "out_of_scope": [
+    "interiors for the tavern, market, farm and other buildings",
+    "a free camera or walking inside the town",
+    "new art, texture or icon files",
+    "restoring the camera on load (T-073)",
+    "changing the macro zoom, pan or Q/E behavior",
+    "changing the save file format or storing the current view in saves",
+    "new staff or guest simulation rules"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a change to a file outside artifact_paths",
+    "needs new art files or new icons",
+    "needs a save format change",
+    "needs a macro camera behavior change that breaks existing camera checks"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-freebuff",
+      "at": "2026-12-23T09:25:58Z",
+      "digest": "sha256:6f3a2b6c369d3a36490b8d37cdae7c02dbd2c5c74cb4bbbe7d42f2aee466714c"
+    }
+  ]
+}

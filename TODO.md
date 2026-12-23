@@ -12,16 +12,17 @@
 
 Window: the next 2 to 4 sessions (set 2026-12-22). A new agenda is drafted after that.
 
-- T-074 zoom to screen center: done 2026-12-23 (royaume-game PR #21, cdc43d7); moved to `done/T-074-zoom-to-screen-center.md`. Manual check pending: zoom in and out with the mouse at different screen points; the screen center stays on the same ground point.
+- T-074 zoom to screen center: done 2026-12-23 (royaume-game PR #21, cdc43d7); moved to `done/T-074-zoom-to-screen-center.md`. Manual check passed 2026-12-23: the Director tested zoom in the game window and confirmed it stays centered on the screen.
 - T-070 finish (3D conversion, feat session): code merged in royaume-game (PR #13, c9f0767). Design note: `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
 - Play session 3 on the new main (5d0fb4b): notes are partial in `inbox/2026-12-23-play-session-3.md` (royaume-hub PR #27). T-070 accept/reject and several manual checks still wait on Director.
-- T-062 macro and micro view design (high): accepted by Director 2026-12-23; moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). Its first code slice needs a new ticket (T-075, because T-074 is the zoom fix) and a new agenda.
+- T-062 macro and micro view design (high): accepted by Director 2026-12-23; moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). First code slice is T-075 view inside the inn: ticket `backlog/T-075-view-inside-inn.md` and contract v1 `backlog/T-075.contract.json` written, planner-signed; waits for Director co-sign. Bump: minor (feat). Branch: `feat/view-inside-inn` in `royaume-game`.
 - T-048 save and load reliability: done 2026-12-23 (royaume-game PR #20, 5d0fb4b). Manual check: save and load work; entities do not return to initial positions (see play notes). Remaining in window: T-070 close-out, T-062 slice 1 (ticket T-075).
 - T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). Keep logging one entry per session (see `research/agent-performance-log.md`).
 - Not in this window: Windows packaging (T-040, parked), T-051 economy balance, T-065 per-building stock slice 2, medium and low backlog tickets.
 
 ## Future Agenda
 
+- Sprite resolution and quality: make sprites higher resolution and better quality (Director note, 2026-12-23).
 - Inn rework v2: more rooms, lodging capacity, appeal.
 - Per-resident tracking and demographics depth.
 - Environmental events (Phase 14, future distant version).
@@ -50,6 +51,7 @@ Window: the next 2 to 4 sessions (set 2026-12-22). A new agenda is drafted after
 
 ## Recent Sessions
 
+- 2026-12-23: AGENDA_ACCEPTED (Director): Option A, T-075 view inside the inn (T-062 slice 1). Locked goal: point at the inn and press Enter or click View inside to enter an inn micro view with live inn data and a close camera; Escape or Back to town restores the exact macro view and UI; build mode is off in the micro view; pause, speed, save and load stay in sync. Scope: royaume-game code (game/scripts/main.gd, game/scripts/camera.gd, game/scripts/ui_shell.gd, game/tests/smoke.gd) plus ticket T-075 and contract `backlog/T-075.contract.json` in royaume-hub. Predicted bump: minor (feat). Branch: `feat/view-inside-inn` in royaume-game. Hold: none. Step [1] PLAN: ticket `backlog/T-075-view-inside-inn.md` and contract v1 written, planner-signed (digest sha256:6f3a2b6c369d3a36490b8d37cdae7c02dbd2c5c74cb4bbbe7d42f2aee466714c); waits for Director co-sign. Notes recorded in the same PR: T-074 manual zoom check passed; sprite resolution and quality note added to Future Agenda; stale zoom line in `docs/MACRO_MICRO_VIEW.md` section 3 fixed. Open from before: T-070 design note accept/reject, royaume-game PR #19 left open.
 - 2026-12-23: T-074 merged (royaume-game PR #21, squash cdc43d7, branch fix/zoom-to-screen-center deleted): commit d787b1c. Terminal state: Complete. Stop code: CONSENSUS. Retro: worked — gate and review passed on the first build and the code and test changes fit in one commit; friction — perf had one outlier at 5.1451 ms with the game window open (perf check is flaky under load), and royaume-game PR #19 (refactor/code-quality) remains an open leftover that blocks royaume-game session-open/session-close checks. No proposal. Moved the ticket to `done/T-074-zoom-to-screen-center.md`; manual zoom check pending in the next play session.
 - 2026-12-23: T-074 gate, review and verdict: gate rerun passed all 3 contract verify commands (AC-1 rc 0, AC-2 rc 0, AC-3 rc 0; T-074 AC-1 PASS, all existing markers, SMOKE PASS; PERF PASS 4.7678 ms, limit 5.0 ms). Review: same-context (Freebuff has no cold instances); no findings. Verdict: accepted, next_step 8. Deviations: none. Scope: only the 2 artifact paths (`game/scripts/camera.gd`, `game/tests/smoke.gd`). Local tests used an isolated APPDATA folder because the game window was open.
 - 2026-12-23: T-074 contract v1 co-signed (Director): digest sha256:dd7a6242668ee5ba611f8be4c392a77f8fcfbcad7130738fb0acd094b155fb6f, controlled route. Step [2] CO-SIGN complete; build starts on `fix/zoom-to-screen-center`.
