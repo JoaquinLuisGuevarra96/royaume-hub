@@ -1,7 +1,9 @@
 # T-077: Building placement hologram preview
 
+Built 2026-12-23 in `royaume-game` on `feat/placement-hologram` (PR #28, squash-merged).
+
 Priority: high
-Status: backlog
+Status: done
 
 ## Goal
 
