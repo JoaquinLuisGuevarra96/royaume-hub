@@ -1,0 +1,68 @@
+{
+  "id": "T-074",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Zoom in and out around the screen center (the current camera pivot) and never move the focus toward the mouse cursor, while keeping the existing zoom steps, limits, easing, pitch mapping and FOV.",
+  "refs": [
+    "none (no FR-### IDs exist in royaume-hub docs/REQUIREMENTS.md; backlog ticket T-074; Director play session 3 notes)"
+  ],
+  "context_refs": [
+    "royaume-hub/backlog/T-074-zoom-to-screen-center.md",
+    "royaume-hub/inbox/2026-12-23-play-session-3.md",
+    "royaume-hub/docs/ORCHESTRATION.md"
+  ],
+  "constraints": [
+    "no new dependencies",
+    "GDScript only",
+    "no new art or icons",
+    "keep all existing smoke markers and SMOKE PASS",
+    "keep zoom range 200 to 1200, step factor 0.85, ease-out over 0.22 s, pitch 30 to 60 degrees linear in zoom size, FOV 35 degrees, pan speed 400 and Q/E yaw at 45-degree steps",
+    "zoom must not move the camera pivot (the ground point at the screen center)",
+    "performance benchmark stays at or below 5.0 ms",
+    "verify commands run from the royaume-game repo root"
+  ],
+  "artifact_paths": [
+    "game/scripts/camera.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "Zoom in and out with the mouse wheel and with the +/- keys keeps the camera pivot fixed; the zoom size eases to its target and the pitch follows zoom size, while the pivot stays on the same ground point before, during and after zoom.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -qx \"T-074 AC-1 PASS\"'"
+    },
+    {
+      "id": "AC-2",
+      "statement": "smoke.gd prints T-074 AC-1 PASS, all existing smoke markers (T-057 AC-1 to AC-7, T-058 AC-1, T-049 AC-1 to AC-3, T-059 AC-1 to AC-2, T-060 AC-1 to AC-5, T-048 AC-1 to AC-4) and SMOKE PASS.",
+      "verify": "bash -c 'out=$(\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1); printf \"%s\\n\" \"$out\" | grep -qx \"T-074 AC-1 PASS\" || exit 1; i=1; while [ $i -le 7 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-057 AC-$i PASS\" || exit 1; i=$((i+1)); done; printf \"%s\\n\" \"$out\" | grep -qx \"T-058 AC-1 PASS\" || exit 1; i=1; while [ $i -le 3 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-049 AC-$i PASS\" || exit 1; i=$((i+1)); done; i=1; while [ $i -le 2 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-059 AC-$i PASS\" || exit 1; i=$((i+1)); done; i=1; while [ $i -le 5 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-060 AC-$i PASS\" || exit 1; i=$((i+1)); done; i=1; while [ $i -le 4 ]; do printf \"%s\\n\" \"$out\" | grep -qx \"T-048 AC-$i PASS\" || exit 1; i=$((i+1)); done; printf \"%s\\n\" \"$out\" | grep -qx \"SMOKE PASS\"'"
+    },
+    {
+      "id": "AC-3",
+      "statement": "The performance benchmark prints PERF PASS.",
+      "verify": "bash -c '\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/perf.gd 2>&1 | grep -q \"PERF PASS\"'"
+    }
+  ],
+  "out_of_scope": [
+    "mouse drag pan (T-069)",
+    "restoring camera state on load (T-073)",
+    "changing the zoom limits, step factor, easing duration, pitch range or FOV",
+    "changing pan speed or Q/E rotation steps",
+    "camera clamping to the map",
+    "new art or icons"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a change to a file outside artifact_paths",
+    "needs new art or a new icon",
+    "needs a camera interface change that breaks existing camera checks"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-freebuff",
+      "at": "2026-12-23T08:37:12Z",
+      "digest": "sha256:dd7a6242668ee5ba611f8be4c392a77f8fcfbcad7130738fb0acd094b155fb6f"
+    }
+  ]
+}
