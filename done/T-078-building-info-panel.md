@@ -1,7 +1,9 @@
 # T-078: Building info panel on hover
 
+Built 2026-12-23 in `royaume-game` on `feat/building-info-panel` (PR #29, squash-merged).
+
 Priority: high
-Status: backlog
+Status: done
 
 ## Goal
 
