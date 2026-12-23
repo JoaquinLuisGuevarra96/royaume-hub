@@ -141,6 +141,14 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 1 (low review finding: Save/Load and Help panels overlapped; fixed in 3587643)
   Notes: same-context review; gate rerun passed all 6 contract commands; contract v1 co-signed.
 
+- Date: 2026-12-23
+  Branch / PR: docs/t062-macro-micro-3d (#23, royaume-hub)
+  Tasks: T-062 macro and micro view design update
+  Smoke: not run (docs only)
+  Perf: not recorded
+  Rework rounds: 0
+  Notes: docs aligned with the T-070 3D camera; waits Director accept/reject.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).
