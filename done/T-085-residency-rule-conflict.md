@@ -1,7 +1,9 @@
 # T-085: Residency rule conflict: Town Hall vs automatic settling
 
+Built 2026-12-23 in `royaume-game` on `feat/residency-rule-town-hall` (PR #33, squash-merged). Director decision: Town Hall required for new residents; residency goes through apply_for_residency().
+
 Priority: low
-Status: backlog
+Status: done
 
 ## Goal
 
