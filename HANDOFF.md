@@ -11,13 +11,14 @@ At session start, give the Director a short project state summary before the age
 - Repo split into royaume-game, royaume-hub and royaume-wiki (T-041). Old Royaume repo archived.
 - T-048 save and load reliability (royaume-game PR #20, 5d0fb4b): F5 Save/Load panel with 3 slots and previews, clear load errors, autosave to the current slot.
 - T-062 macro and micro view design accepted 2026-12-23 (`docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23).
-- T-074 zoom to screen center (royaume-game PR #21, cdc43d7): zoom around the screen center; ignores the mouse cursor.
+- T-074 zoom to screen center (royaume-game PR #21, cdc43d7): zoom around the screen center; ignores the mouse cursor. Manual check passed 2026-12-23.
 
 ## Half-finished
 
 - T-047 economy feedback loop done and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
 - T-070 3D conversion merged (royaume-game PR #13, commit c9f0767). Design note `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
 - T-048 merged; manual check in play session 3: save and load work; entities do not return to initial positions.
+- T-075 view inside the inn (T-062 slice 1): ticket `backlog/T-075-view-inside-inn.md` and contract v1 `backlog/T-075.contract.json` written, planner-signed (digest sha256:6f3a2b6c369d3a36490b8d37cdae7c02dbd2c5c74cb4bbbe7d42f2aee466714c). Waits for Director co-sign. Bump: minor (feat), branch `feat/view-inside-inn` in royaume-game.
 
 ## Next
 
@@ -25,8 +26,8 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 
 - Finish T-070: Director checks the 3D scene and the design note `docs/THREE_D_GAMESPACE.md`; if accepted, move T-070 to `done/`.
 - Play session 3 notes are partial: `inbox/2026-12-23-play-session-3.md`. T-070 accept/reject and several manual checks still wait on Director.
-- T-074 done 2026-12-23 (royaume-game PR #21, cdc43d7); manual check pending: zoom in and out with the mouse at different screen points; the screen center stays on the same ground point.
-- T-062 macro and micro view design accepted 2026-12-23 and moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). The first code slice (View inside on the inn) needs a new ticket (T-075).
+- T-075 view inside the inn: on Director co-sign, build on `feat/view-inside-inn` in royaume-game (files: main.gd, camera.gd, ui_shell.gd, smoke.gd).
+- T-062 macro and micro view design accepted 2026-12-23 and moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). First code slice is T-075 (see Half-finished).
 - T-048 done 2026-12-23 (royaume-game PR #20, 5d0fb4b); manual check pending in play session 3.
 - Then the next high-priority fixes from the play notes: goal clarity, stock labels and warning markers, save/load entity positions.
 - Board check done 2026-12-22: T-045, T-046, T-061, T-063 and T-064 moved to `done/`; manual checks pending in play session 3.

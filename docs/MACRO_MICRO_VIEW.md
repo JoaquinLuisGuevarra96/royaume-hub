@@ -31,7 +31,7 @@ The world grid stays the source of truth. The views change how the player sees a
 
 - Pan with WASD or the arrow keys. The pan follows the turned view.
 - Zoom in and out with the mouse wheel or the + and - keys. Each step changes the view size by the same ratio (0.85), and the view eases to the new size in 0.22 s.
-- Zoom focus eases toward the ground point under the mouse, clamped to the map bounds.
+- Zoom stays centered on the screen center (the camera pivot) and does not follow the mouse cursor (T-074).
 - Turn the view with Q and E in 45 degree steps (8 directions around the town).
 - Click a building to get its info on hover. Click ground in build mode to place a building.
 - Point at a building and press Enter to go into the micro view.
