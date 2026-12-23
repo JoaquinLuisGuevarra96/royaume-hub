@@ -149,6 +149,14 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 0
   Notes: docs aligned with the T-070 3D camera; waits Director accept/reject.
 
+- Date: 2026-12-23
+  Branch / PR: fix/zoom-to-screen-center (#21, royaume-game); docs/t074-zoom-contract, docs/t074-cosign (royaume-hub)
+  Tasks: T-074 zoom to screen center
+  Smoke: SMOKE PASS (T-074 AC-1, all existing markers)
+  Perf: 4.29 to 4.77 ms (5 passing runs), 1 outlier 5.1451 ms failed; gate rerun passed (limit 5.0 ms)
+  Rework rounds: 0
+  Notes: controlled; contract v1 co-signed; gate all 3 verify commands passed; same-context review, no findings; local tests used an isolated APPDATA folder because the game window was open; royaume-game PR #19 leftover not merged.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).

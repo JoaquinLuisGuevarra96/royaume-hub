@@ -4,7 +4,7 @@
 
 - Game version: 0.2.0 in `royaume-game` (release-please). The old 0.3.0 release PR #5 was on the combined repo and was not merged before archive.
 - Repo split done (T-041): `royaume-game`, `royaume-hub`, `royaume-wiki`. Old `Royaume` repo archived.
-- Smoke test: PASS. Perf benchmark: 3.41 and 3.84 ms (limit 5.0 ms, runs 2026-12-23 on main 5d0fb4b).
+- Smoke test: PASS (2026-12-23, fix/zoom-to-screen-center, now main cdc43d7). Perf benchmark: 4.29 to 4.77 ms in 5 passing runs; one outlier 5.1451 ms failed; gate rerun passed (limit 5.0 ms, runs 2026-12-23).
 - Playability: below the Director's standard. Windows packaging is parked far away until the game is playable.
 - Repository cleanup: done (removed `wiki/`, `state/`, `.githooks/`; fixed `.gitignore`; revised README).
 
@@ -12,11 +12,11 @@
 
 Window: the next 2 to 4 sessions (set 2026-12-22). A new agenda is drafted after that.
 
-- T-074 zoom to screen center (high, controlled, fix): from play session 3 notes. Ticket `backlog/T-074-zoom-to-screen-center.md`; contract v1 `backlog/T-074.contract.json` co-signed (digest sha256:dd7a6242668ee5ba611f8be4c392a77f8fcfbcad7130738fb0acd094b155fb6f); build in progress on `fix/zoom-to-screen-center` in royaume-game.
+- T-074 zoom to screen center: done 2026-12-23 (royaume-game PR #21, cdc43d7); moved to `done/T-074-zoom-to-screen-center.md`. Manual check pending: zoom in and out with the mouse at different screen points; the screen center stays on the same ground point.
 - T-070 finish (3D conversion, feat session): code merged in royaume-game (PR #13, c9f0767). Design note: `docs/THREE_D_GAMESPACE.md`. Open: Director visual check of the 3D scene and design note accept/reject.
 - Play session 3 on the new main (5d0fb4b): notes are partial in `inbox/2026-12-23-play-session-3.md` (royaume-hub PR #27). T-070 accept/reject and several manual checks still wait on Director.
 - T-062 macro and micro view design (high): accepted by Director 2026-12-23; moved to `done/T-062-macro-micro-view.md` (doc in `docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23). Its first code slice needs a new ticket (T-075, because T-074 is the zoom fix) and a new agenda.
-- T-048 save and load reliability: done 2026-12-23 (royaume-game PR #20, 5d0fb4b). Manual check: save and load work; entities do not return to initial positions (see play notes). Remaining in window: T-074 zoom fix, T-070 close-out, T-062 slice 1 (ticket T-075).
+- T-048 save and load reliability: done 2026-12-23 (royaume-game PR #20, 5d0fb4b). Manual check: save and load work; entities do not return to initial positions (see play notes). Remaining in window: T-070 close-out, T-062 slice 1 (ticket T-075).
 - T-042 agent performance observation: evaluation done (2026-12-21, 10 logged sessions after baseline). Keep logging one entry per session (see `research/agent-performance-log.md`).
 - Not in this window: Windows packaging (T-040, parked), T-051 economy balance, T-065 per-building stock slice 2, medium and low backlog tickets.
 
@@ -50,6 +50,8 @@ Window: the next 2 to 4 sessions (set 2026-12-22). A new agenda is drafted after
 
 ## Recent Sessions
 
+- 2026-12-23: T-074 merged (royaume-game PR #21, squash cdc43d7, branch fix/zoom-to-screen-center deleted): commit d787b1c. Terminal state: Complete. Stop code: CONSENSUS. Retro: worked — gate and review passed on the first build and the code and test changes fit in one commit; friction — perf had one outlier at 5.1451 ms with the game window open (perf check is flaky under load), and royaume-game PR #19 (refactor/code-quality) remains an open leftover that blocks royaume-game session-open/session-close checks. No proposal. Moved the ticket to `done/T-074-zoom-to-screen-center.md`; manual zoom check pending in the next play session.
+- 2026-12-23: T-074 gate, review and verdict: gate rerun passed all 3 contract verify commands (AC-1 rc 0, AC-2 rc 0, AC-3 rc 0; T-074 AC-1 PASS, all existing markers, SMOKE PASS; PERF PASS 4.7678 ms, limit 5.0 ms). Review: same-context (Freebuff has no cold instances); no findings. Verdict: accepted, next_step 8. Deviations: none. Scope: only the 2 artifact paths (`game/scripts/camera.gd`, `game/tests/smoke.gd`). Local tests used an isolated APPDATA folder because the game window was open.
 - 2026-12-23: T-074 contract v1 co-signed (Director): digest sha256:dd7a6242668ee5ba611f8be4c392a77f8fcfbcad7130738fb0acd094b155fb6f, controlled route. Step [2] CO-SIGN complete; build starts on `fix/zoom-to-screen-center`.
 - 2026-12-23: AGENDA_ACCEPTED (Director): zoom fix from play session 3. Locked goal: zoom in and out around the screen center (the camera pivot), not the mouse cursor. Scope: royaume-game code (`game/scripts/camera.gd`, `game/tests/smoke.gd`) plus ticket T-074 and contract `backlog/T-074.contract.json` in royaume-hub. Predicted bump: patch (fix). Branch: `fix/zoom-to-screen-center` in royaume-game. Hold: none. Step [1] PLAN: ticket and contract v1 written, planner-signed (digest sha256:dd7a6242668ee5ba611f8be4c392a77f8fcfbcad7130738fb0acd094b155fb6f); waits for Director co-sign. ID note: the previous agenda log named T-074 for T-062 slice 1 before that ticket was created; T-074 is now this zoom fix and T-062 slice 1 will be T-075. Reconcile: royaume-game PR #19 (`refactor/code-quality`) is still open and not merged; royaume-game session-open reports that leftover; the zoom branch starts from clean main. Play session 3 notes are partial; T-070 close-out still waits on Director.
 - 2026-12-23: AGENDA_ACCEPTED (Director): Option A, play session 3 and T-070 close-out. Locked goal: the Director plays royaume-game main (5d0fb4b) and writes notes to inbox/; the Planner records the notes, checks the board, and closes T-070 if the Director accepts docs/THREE_D_GAMESPACE.md after the 3D visual check. Scope: play notes record, board check, T-070 close-out (royaume-hub docs only). Branch: docs/play3-t070-close in royaume-hub. Bump: none. Hold: none. Next session after this: T-062 slice 1 (View inside on the inn, ticket T-074, controlled, feat). Note: royaume-game PR #19 is still open; royaume-game session-open is not clean until it merges.
