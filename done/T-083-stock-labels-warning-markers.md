@@ -1,7 +1,9 @@
 # T-083: Stock labels and warning markers clarity
 
+Built 2026-12-23 in `royaume-game` on `feat/stock-labels-warnings` (PR #31, squash-merged).
+
 Priority: medium
-Status: backlog
+Status: done
 
 ## Goal
 
