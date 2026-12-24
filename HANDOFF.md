@@ -27,7 +27,7 @@ At session start, give the Director a short project state summary before the age
 - T-073 restore camera on load (royaume-game PR #49, 4b01fcf): the camera view is saved and restored on load. Ticket in `done/T-073-restore-camera-on-load.md`.
 - T-050 tooltips and icons (royaume-game PRs #51 and #52): HUD and build buttons show tooltips and building icons. Ticket in `done/T-050-visual-readability.md`.
 - T-052 advisor quest first slice (royaume-game PR #53): the advisor shows one short task with a reward. Remaining: tasks scale with town growth.
-- T-053 unmet needs label (royaume-game PR #54): the HUD shows how many houses have unmet needs. Remaining: needs over time, wants affect happiness and income, hover info for a person.
+- T-053 unmet needs label (royaume-game PR #54): the HUD shows how many houses have unmet needs. Slice 2 (PR #59) hover person card, slice 3 (PR #60) wants drive happiness and income, slice 4 (PR #62) residents gain new needs over time with `joined_day` and a safe default for old saves. Remaining: nothing for this ticket after the PR merges.
 - T-056 font size toggle (royaume-game PR #55): the player can change the HUD font size. Remaining: colorblind-safe colors, keyboard navigation.
 - UI slices 1 to 3 (royaume-game PRs #56, #57 and #58): collapsible build menu, hover text clamped to the screen and regrouped Actions, and passerbys walk on road centers in all 8 directions.
 
