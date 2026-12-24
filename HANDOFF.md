@@ -13,6 +13,11 @@ At session start, give the Director a short project state summary before the age
 - T-062 macro and micro view design accepted 2026-12-23 (`docs/MACRO_MICRO_VIEW.md`, royaume-hub PR #23).
 - T-074 zoom to screen center (royaume-game PR #21, cdc43d7): zoom around the screen center; ignores the mouse cursor. Manual check passed 2026-12-23.
 - T-075 view inside the inn (royaume-game PR #22, 8825a0f): Enter or View inside on the inn opens the inn micro view; Escape or Back to town returns to the exact macro view; load opens the macro view at the default camera.
+- T-069 mouse camera controls (royaume-game PR #38, 75ff346): wheel zoom with limits, WASD/arrow move, right/middle drag pan that follows yaw, Help lists the controls.
+- T-071 auto-pause on alert (PR #36, 86a8d36) and T-072 road access preview (PR #37, 1760523): code was already in main; tickets moved to done.
+- T-067 demolish buildings (PR #39, squash-merged 94ba71b): hover info panel has Demolish; first click arms, second confirms; instant; 50% refund as income; per-building state cleaned; tile free.
+- T-068 daily event log (PR #39, squash-merged 94ba71b): F9 scrollable panel; one entry per finished day with income, expenses, net and events; saved; old saves load empty.
+- T-086 trade panel (PR #39, squash-merged 94ba71b, new): F6 and Actions button; market buy/sell and caravan import/export; prices, stock, caravan state and refusal reasons.
 
 ## Half-finished
 
@@ -45,7 +50,8 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 - Board check done 2026-12-22: T-045, T-046, T-061, T-063 and T-064 moved to `done/`; manual checks pending in play session 3.
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`.
-- Later: T-051 economy balance, T-065 per-building stock slice 2, T-071 to T-073, T-050, T-053, T-054, T-066, T-067, T-068, T-069.
+- Manual check of the T-067 demolish click flow, T-086 trade panel and T-068 event log in a play session.
+- Later: T-065 per-building stock slice 2, T-073 restore camera on load, T-050, T-052 to T-056, T-066.
 
 ## Owner
 

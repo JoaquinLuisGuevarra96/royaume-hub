@@ -165,6 +165,14 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 0
   Notes: controlled; contract v1 co-signed; gate all 7 verify commands passed; same-context review, no findings; the game window from the T-074 zoom check was closed before the perf runs; local tests used an isolated APPDATA folder while the window was open; royaume-game PR #19 leftover not merged.
 
+- Date: 2026-12-24
+  Branch / PR: feat/town-management-essentials (#39, royaume-game); docs/town-management-essentials (royaume-hub)
+  Tasks: T-069 merge close-out; T-071 and T-072 board close; T-067 demolish; T-068 daily event log; new T-086 trade panel
+  Smoke: SMOKE PASS (T-067, T-068 and T-086 AC-1, all existing markers)
+  Perf: 2.5636 ms (1 run; limit 5.0 ms)
+  Rework rounds: 0
+  Notes: first run passed all new smoke checks. Trade panel exposed existing market and caravan functions that had no player UI. Leftovers: royaume-game PR #19 open and conflicting; royaume-hub local main has an unpushed AGENTS.md shrink commit not pushed.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).

@@ -76,6 +76,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 - Trade routes unlock with technology and reputation.
 - v1 (T-019): outside (caravan) prices are ale buy 3 / sell 6 and food buy 2 / sell 5 money per unit. Import and export require a present caravan. A caravan arrives every 60 seconds of game time and stays for 15 seconds (caravan_present). Import (import_ale, import_food) moves stock from caravan into market stock and costs money at the outside buy price. Export (export_ale, export_food) moves stock from market stock to the caravan and grants money at the outside sell price. Market stock is shared aggregate stock.
 - Market days (v1): every 7 in-game days is a market day. On a market day the passerby spawn interval is halved and a flat stall fee of 10 money is collected once. Market day state is derived from the in-game day number (is_market_day).
+- Trade panel (T-086): key F6 or the Actions button opens a panel with market stock, town stock, prices, caravan state, and buttons for market buy/sell of ale and food and caravan import/export. A failed action shows a short reason. Prices and rules are unchanged.
 
 ### Market Days
 - Default: weekly market days. Larger towns can run daily markets. Configurable.
@@ -124,6 +125,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 - Counting House: collects a small tax (8 money every 60s). Cost 120, key L. Unlocks finance tech.
 - Courthouse: handles disputes, crime, laws. Unlocks politics later.
 - Town Hall: handles residency applications, council, records.
+- Demolish (T-067): hover a building in the macro view and use the Demolish button in its info panel. The first click arms the confirm, the second click removes the building at once and refunds 50% of the current build cost (rounded down). The refund counts as income. Per-building stock, per-inn state, business timer and worker slot are cleaned; the tile is free again. Old saves keep loading.
 
 ### Later Active Buildings
 - Blacksmith, carpenter, tailor, baker, butcher, tanner.
@@ -175,7 +177,7 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 
 - Save to local file. Multiple slots (save_0.json..save_9.json).
 - Autosave on a timer (every 120 seconds of game time).
-- Save includes: map, buildings, people, economy, time, tech.
+- Save includes: map, buildings, people, economy, time, tech. Per-building stock, per-inn state, worker assignments and the daily event log (T-068) are saved. Old saves load an empty event log.
 
 ## 10. UI
 
@@ -194,6 +196,9 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Sound: toggle with K (mutes sound effects and music together; the dashboard and the Sound button show on or off). Audio pass (T-032) adds named sound effects generated in code (build, upgrade, denied, income, restock, research) and one looping code-generated background music track on its own player, so sound effects do not cut the music off. No external audio files.
 - Art (art pass, T-027): pixel-art sprites in assets/sprites/ for inn, tavern, market, housing, farm, counting house, courthouse, road, grass, and passerbys; buildings draw with a small lift and shadow; colored-rectangle fallback stays when a sprite file is absent.
 - Performance pass (T-033): HUD labels update only when their text changes; hidden budget and tech panels skip their update work and the tech list updates only when its state changes; counting-house and courthouse counts are cached and refreshed at most every 0.5 s; business timers update in place; passerbys cache their unit direction and grid method checks; the spawner caches node references; the grid building dictionary is read without copying. Headless benchmark: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/perf.gd` runs a fixed town (20 buildings, 40 passerbys, 300 iterations) and prints PERF avg_ms and PERF PASS below 5.0 ms. T-033 result: baseline mean 3.389 ms, after mean 1.909 ms over 3 runs each.
+- Trade panel (T-086): F6 or the Actions button. Shows market and town stock, prices, caravan state, buy/sell and import/export buttons, and a done or refusal line. Closes with F6 or another panel; hidden in the micro view.
+- Daily event log (T-068): F9 or the Actions button. Scrollable panel. One entry per finished in-game day with income, expenses, net and key events (built, demolished, market day, caravan, research, shortages), plus today so far. Saved with the game; old saves load an empty log.
+- Demolish (T-067): the building info panel has a Demolish button; the first click arms the confirm, the second confirms. Instant, with 50% of the current build cost back as income.
 - Minimap (maybe later).
 
 ## 11. Realism Notes
