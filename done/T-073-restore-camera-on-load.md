@@ -1,7 +1,7 @@
 # T-073: Restore camera position on load
 
 Priority: low
-Status: backlog
+Status: done
 
 ## Goal
 
