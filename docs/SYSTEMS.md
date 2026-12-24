@@ -21,7 +21,7 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 ## 3. Resources
 
 - v1 good registry (T-030): five goods are data in main.gd (GOODS): grain, ale, food, ore and tools. Each good has a name, a base price and a category.
-- v1 kept one town stock per good in `town_goods`. T-065 slice 1 adds per-building stock: each building keeps its own stock in `building_stock` (cell -> good -> amount, cap GOOD_STOCK_CAP per building). `town_goods` remains as the aggregate total (sum of building stocks) for HUD, alerts and consumption. Production (farm, brewery) moves goods between building stocks and updates the aggregate. Warnings fire per building when an input is empty or an output is full. Save/load persist both `town_goods` and `building_stock`.
+- Per-building stock (T-065): each building keeps its own stock in `building_stock` (cell -> good -> amount, cap GOOD_STOCK_CAP per building). There is no separate town-wide stock pool or fallback: the town total is the sum of building stocks (`get_good_stock`), used for the HUD, alerts and resident consumption. Production and visits pull goods from the nearest building with stock. Warnings fire per building when an input is empty or an output is full. Save/load persist `building_stock`; old saves with `town_goods` are converted on load.
 - Ore and tools are registry-only in v1: no building makes or buys them yet. Tools need the blacksmith and a buyer, both deferred.
 
 ### Raw (Goods, Not Living Things)
@@ -310,9 +310,9 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 ## 17. Farm (v1)
 
 - Farm building (cost 70). Key G places a farm.
-- The farm runs on the generic business tick (see below). Every 60 seconds of game time each farm adds 5 grain to the town stock. The agriculture techs raise the amount and shorten the interval.
-- Grain counts as food in consumption: residents draw ale and food from the town stock and use grain when food runs out. Farms thus affect happiness and reduce market dependence.
-- Grain is one town stock in v1; per-building stock is deferred.
+- The farm runs on the generic business tick (see below). Every 60 seconds of game time each farm adds 5 grain to its own building stock. The agriculture techs raise the amount and shorten the interval.
+- Grain counts as food in consumption: residents draw ale and food from building stocks (the town total) and use grain when food runs out. Farms thus affect happiness and reduce market dependence.
+- Grain lives in farm stock (T-065). Breweries and taverns pull grain from the nearest building with stock.
 - Farms count as businesses for employment (4 residents per farm).
 - Production chains (v1): farms can sell produce into market food stock (sell_produce) for money; tavern visits grant a small bonus when farm stock is above zero.
 
@@ -320,7 +320,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 
 - BUSINESS_DEFS in main.gd is the one place that defines a business: its inputs, outputs, interval, upkeep and cost. get_business_def() reads it.
 - _process_businesses() is the one production tick. It runs with game time, so a paused game or a missing TimeSystem stops it. Each building with a definition keeps its own timer in `business_timers` (cell -> seconds).
-- A cycle needs every input and room for every output in the town stock before it starts. Then it pays upkeep from money into total_expenses, takes the inputs and adds the outputs. A building type with no definition does not tick.
+- A cycle needs every input and room for every output in the building's own stock before it starts; it first pulls missing inputs from the nearest building with stock. If an input is still missing or an output would exceed GOOD_STOCK_CAP, it stops. Then it pays upkeep from money into total_expenses, takes the inputs and adds the outputs. A building type with no definition does not tick.
 - v1 definitions: farm (no input, 5 grain every 60s, no upkeep) and brewery (3 grain to 1 ale every 30s, upkeep 3).
 - A new business is one entry in BUSINESS_DEFS, a cost, a grid look and a build menu row. The tick does not change.
 
@@ -329,7 +329,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Brewery building (cost 140). No key: place it from the Build menu.
 - Every 30 seconds of game time it turns 3 grain into 1 ale and pays 3 money upkeep.
 - It stops when grain is short, when the ale stock is full, or when money is below the upkeep.
-- Brewery ale feeds the inn and the tavern from the same town stock.
+- Brewery ale sits in brewery stock; inns and taverns pull ale from the nearest building with stock.
 
 ## 20. Courthouse (v1, T-025)
 
