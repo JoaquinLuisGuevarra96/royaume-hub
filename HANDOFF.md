@@ -24,6 +24,12 @@ At session start, give the Director a short project state summary before the age
 - T-087 local goods movement (royaume-game PR #45): carts carry goods along the roads; a business waits for its input; a blocked road gives a "no road to grain" warning. Ticket in `backlog/T-087-local-goods-movement.md`. Manual play check pending.
 - T-088 cart rule for consumption and restock (royaume-game PR #46): houses keep a larder that carts refill; houses are never suppliers; restock needs a road-reachable market and the goods arrive by cart. Ticket in `backlog/T-088-cart-consumption-restock.md`. Manual play check pending.
 - T-089 developer path overlay (royaume-game PR #47): with F1 on, a yellow line shows the road path from the hovered building to its supplier and cyan lines show live cart routes. Developer-only; no new control. Ticket in `backlog/T-089-debug-path-overlay.md`. Manual play check pending.
+- T-073 restore camera on load (royaume-game PR #49, 4b01fcf): the camera view is saved and restored on load. Ticket in `done/T-073-restore-camera-on-load.md`.
+- T-050 tooltips and icons (royaume-game PRs #51 and #52): HUD and build buttons show tooltips and building icons. Ticket in `done/T-050-visual-readability.md`.
+- T-052 advisor quest first slice (royaume-game PR #53): the advisor shows one short task with a reward. Remaining: tasks scale with town growth.
+- T-053 unmet needs label (royaume-game PR #54): the HUD shows how many houses have unmet needs. Remaining: needs over time, wants affect happiness and income, hover info for a person.
+- T-056 font size toggle (royaume-game PR #55): the player can change the HUD font size. Remaining: colorblind-safe colors, keyboard navigation.
+- UI slices 1 to 3 (royaume-game PRs #56, #57 and #58): collapsible build menu, hover text clamped to the screen and regrouped Actions, and passerbys walk on road centers in all 8 directions.
 
 ## Half-finished
 
@@ -57,8 +63,8 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`.
 - Manual check of the T-067 demolish click flow, T-086 trade panel and T-068 event log in a play session.
-- Later: T-073 restore camera on load, T-050, T-052 to T-056.
-- Open leftover: royaume-hub PR #39 (docs: shrink AGENTS.md, protected path H2) waits for Director merge.
+- T-052, T-053 and T-056 stay open with their remaining acceptance criteria.
+- No open hub PRs. Game release-please PR #50 (0.4.0) is open and waits for the Director.
 
 ## Owner
 
