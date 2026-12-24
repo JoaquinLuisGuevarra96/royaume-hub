@@ -21,6 +21,10 @@ At session start, give the Director a short project state summary before the age
 - T-066 pause-and-plan mode (royaume-game PR #43, squash 864ea23): top bar shows `PAUSED - Speed: 1x` while paused; pause stops the clock, passers, residents, spawning and business ticks; placement works while paused; unpausing resumes the same state; Help lists `Pause: P or Space`; smoke T-066 AC-1 PASS.
 - T-065 per-building stock (royaume-game PR #44, squash 955919e): slice 1 code was already in main; added smoke checks for every acceptance criterion and fixed stale design notes. Per-building stock is the only stock; the town total is derived; old saves convert on load. Manual play check pending.
 
+- T-087 local goods movement (royaume-game PR #45): carts carry goods along the roads; a business waits for its input; a blocked road gives a "no road to grain" warning. Ticket in `backlog/T-087-local-goods-movement.md`. Manual play check pending.
+- T-088 cart rule for consumption and restock (royaume-game PR #46): houses keep a larder that carts refill; houses are never suppliers; restock needs a road-reachable market and the goods arrive by cart. Ticket in `backlog/T-088-cart-consumption-restock.md`. Manual play check pending.
+- T-089 developer path overlay (royaume-game PR #47): with F1 on, a yellow line shows the road path from the hovered building to its supplier and cyan lines show live cart routes. Developer-only; no new control. Ticket in `backlog/T-089-debug-path-overlay.md`. Manual play check pending.
+
 ## Half-finished
 
 - T-047 economy feedback loop done and merged (royaume-game PR #12, commit 1735c8c). Manual visual check of warning markers pending.
