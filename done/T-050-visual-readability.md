@@ -1,7 +1,7 @@
 # T-050: Visual readability
 
 Priority: medium
-Status: backlog
+Status: done
 
 ## Goal
 
@@ -15,8 +15,8 @@ Make buildings and data easy to read on screen.
 ## Acceptance criteria
 
 - [x] Each building shows a label on hover. (Done in T-060 AC-5, 2026-12-21: hover shows the building name and a short info line.)
-- [ ] Icons are clear and consistent.
-- [ ] Tooltips explain key values.
+- [x] Icons are clear and consistent.
+- [x] Tooltips explain key values.
 
 ## Verify
 
