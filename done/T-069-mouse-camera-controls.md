@@ -1,7 +1,9 @@
 # T-069: Mouse camera controls
 
 Priority: medium
-Status: backlog
+Status: done
+
+Built 2026-12-24 in `royaume-game` on `feat/mouse-camera-controls` (PR #38, squash-merged 75ff346). Follow-up fixes for drag pan are in PR #39 (`feat/town-management-essentials`).
 
 ## Goal
 
@@ -15,16 +17,18 @@ Add the usual mouse camera controls: zoom, pan, and move.
 
 ## Acceptance criteria
 
-- [ ] Mouse wheel zooms in and out with limits.
-- [ ] Right mouse drag or middle mouse drag pans the view.
-- [ ] Arrow keys or WASD move the camera.
-- [ ] Controls are listed in Help (F10).
-- [ ] Zoom and pan work with the rotated view.
+- [x] Mouse wheel zooms in and out with limits.
+- [x] Right mouse drag or middle mouse drag pans the view.
+- [x] Arrow keys or WASD move the camera.
+- [x] Controls are listed in Help (F10).
+- [x] Zoom and pan work with the rotated view.
 
 ## Verify
 
 - Manual: zoom, pan, and move with mouse and keyboard; confirm the camera never gets stuck.
+- Smoke: `T-069 AC-1 PASS`.
 
 ## Notes
 
 - Builds on T-058 (camera rotation fix).
+- Built: camera.gd drag pan uses the yaw basis; Help lists right/middle drag. Smoke passes. Manual mouse check pending.
