@@ -22,6 +22,7 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 
 - v1 good registry (T-030): five goods are data in main.gd (GOODS): grain, ale, food, ore and tools. Each good has a name, a base price and a category.
 - Per-building stock (T-065): each building keeps its own stock in `building_stock` (cell -> good -> amount, cap GOOD_STOCK_CAP per building). There is no separate town-wide stock pool or fallback: the town total is the sum of building stocks (`get_good_stock`), used for the HUD, alerts and resident consumption. Production and visits pull goods from the nearest building with stock. Warnings fire per building when an input is empty or an output is full. Save/load persist `building_stock`; old saves with `town_goods` are converted on load.
+- Local goods movement (T-087): a business takes an input by cart. It orders a haul, the load leaves the source at once, and the goods arrive when the cart reaches the building. The business stays idle until then. A cart moves at 2 cells per second and carries up to 4 units. A road path needs a clear column to the main road at both ends; with no path there is no cart, no stock change, and the building shows "no road to <good>". At most 12 carts. Carts stop when the game is paused, are saved in flight, and are dropped when a building at either end is demolished. Resident consumption, player restock and market buy/sell still use the town total at once.
 - Ore and tools are registry-only in v1: no building makes or buys them yet. Tools need the blacksmith and a buyer, both deferred.
 
 ### Raw (Goods, Not Living Things)
@@ -192,7 +193,7 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Build menu (T-060): left panel with two sections, Buildings and Actions; selecting an item sets build_mode or triggers the action. Keys stay as shortcuts; Town Hall and Brewery have no key. Developer tools are keys only (F1 debug, F2 dashboard, F3 god mode, F4 grant money in god mode). Zone buttons are removed (T-059).
 - Build prompt (T-060): when a build mode is selected, a plain line above the tutorial hint says what will be placed and that Esc cancels.
 - Help panel (T-060): toggle with F10 or the Help button. Lists the controls in plain words: pan, zoom, rotate, pause, speed, build keys, actions, cancel, help, dashboard, developer tools.
-- Hover info (T-060): hovering over a building shows its name and a short info line (for an inn: level, occupied/rooms, appeal); empty ground shows nothing.
+- Hover info (T-060): hovering over a building shows its name and a short info line (for an inn: level, occupied/rooms, appeal); empty ground shows nothing. A brewery with no grain also says "cart on the way" or "no road to grain" (T-087).
 - Inn level (T-029): the Actions section has an InnLevel label (current level and the next upgrade cost) and an upgrade button. At level 3 the button shows the max state and is disabled.
 - Sound: toggle with K (mutes sound effects and music together; the dashboard and the Sound button show on or off). Audio pass (T-032) adds named sound effects generated in code (build, upgrade, denied, income, restock, research) and one looping code-generated background music track on its own player, so sound effects do not cut the music off. No external audio files.
 - Art (art pass, T-027): pixel-art sprites in assets/sprites/ for inn, tavern, market, housing, farm, counting house, courthouse, road, grass, and passerbys; buildings draw with a small lift and shadow; colored-rectangle fallback stays when a sprite file is absent.
@@ -320,7 +321,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 
 - BUSINESS_DEFS in main.gd is the one place that defines a business: its inputs, outputs, interval, upkeep and cost. get_business_def() reads it.
 - _process_businesses() is the one production tick. It runs with game time, so a paused game or a missing TimeSystem stops it. Each building with a definition keeps its own timer in `business_timers` (cell -> seconds).
-- A cycle needs every input and room for every output in the building's own stock before it starts; it first pulls missing inputs from the nearest building with stock. If an input is still missing or an output would exceed GOOD_STOCK_CAP, it stops. Then it pays upkeep from money into total_expenses, takes the inputs and adds the outputs. A building type with no definition does not tick.
+- A cycle needs every input and room for every output in the building's own stock before it starts; it first orders missing inputs by cart from the nearest building with stock and a road path (T-087). If an input is still missing or an output would exceed GOOD_STOCK_CAP, it stops. Then it pays upkeep from money into total_expenses, takes the inputs and adds the outputs. A building type with no definition does not tick.
 - v1 definitions: farm (no input, 5 grain every 60s, no upkeep) and brewery (3 grain to 1 ale every 30s, upkeep 3).
 - A new business is one entry in BUSINESS_DEFS, a cost, a grid look and a build menu row. The tick does not change.
 
