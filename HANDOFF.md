@@ -22,6 +22,7 @@ At session start, give the Director a short project state summary before the age
 - T-065 per-building stock (royaume-game PR #44, squash 955919e): slice 1 code was already in main; added smoke checks for every acceptance criterion and fixed stale design notes. Per-building stock is the only stock; the town total is derived; old saves convert on load. Manual play check pending.
 
 - T-087 local goods movement (royaume-game PR #45): carts carry goods along the roads; a business waits for its input; a blocked road gives a "no road to grain" warning. Ticket in `backlog/T-087-local-goods-movement.md`. Manual play check pending.
+- T-088 cart rule for consumption and restock (royaume-game PR #46): houses keep a larder that carts refill; houses are never suppliers; restock needs a road-reachable market and the goods arrive by cart. Ticket in `backlog/T-088-cart-consumption-restock.md`. Manual play check pending.
 
 ## Half-finished
 
