@@ -63,8 +63,9 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`.
 - Manual check of the T-067 demolish click flow, T-086 trade panel and T-068 event log in a play session.
-- T-052, T-053 and T-056 stay open with their remaining acceptance criteria.
-- No open hub PRs. Game release-please PR #50 (0.4.0) is open and waits for the Director.
+- T-056 stays open with its remaining acceptance criteria (colorblind-safe colors, keyboard navigation).
+- Waiting on the Director: game PRs #62 (T-053 needs over time) and #63 (T-052 quest growth), hub PRs #50 and #51 (their docs and board records), and game release-please PR #50 (0.4.0). After the merges, move T-052 and T-053 to `done/`.
+- Manual checks for the Director: three T-052 tasks in a row, the T-053 hover card after 2 days, and the T-090 buttons.
 
 ## Owner
 
