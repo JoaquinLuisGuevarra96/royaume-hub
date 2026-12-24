@@ -2,7 +2,7 @@
 
 ## Current State
 
-- Game version: 0.2.0 in `royaume-game` (release-please). The old 0.3.0 release PR #5 was on the combined repo and was not merged before archive.
+- Game version: 0.3.0 in `royaume-game` (release-please). Released 2026-12-24 (tag `royaume-v0.3.0`).
 - Repo split done (T-041): `royaume-game`, `royaume-hub`, `royaume-wiki`. Old `Royaume` repo archived.
 - Smoke test: PASS (2026-12-24, main 955919e; T-065 marker plus T-066, T-067, T-068 and T-086). Perf benchmark: 1.6131 ms (limit 5.0 ms, 2026-12-24); earlier runs 1.4464 ms and 2.5636 ms. Runs under high system load failed before; main failed in the same window.
 - Playability: below the Director's standard. Windows packaging is parked far away until the game is playable.
