@@ -112,6 +112,16 @@ Each good has: weight, base price, storage type, spoilage (some).
 - Unmet needs lower happiness and may cause leaving.
 - Surplus goods lower prices and raise happiness.
 
+### Needs Over Time (T-053, v1)
+- Starting needs: every resident has 2 needs, ale and food. The house larder serves them: 4 ale and 4 food per house is a full larder.
+- Growth: a resident gains 1 new need every 2 days in town, up to 4 needs in total. The order is ale, food, company, order.
+- Tavern rule: a tavern anywhere in town meets the `company` need.
+- Courthouse rule: a courthouse anywhere in town meets the `order` need. Other buildings do not meet it.
+- Hover card: hovering over a person shows each need they have as `met` or `miss`. Ale and food also show the larder count, for example `ale 1/4`.
+- Happiness cost: each unmet new need (company or order) costs 0.2 happiness at the end of the day, at most 1.0 happiness per day. The day log then shows `Unmet needs`. Ale and food do not use this cost: household consumption already handles them.
+- joined_day default: a resident record keeps the day they joined (`joined_day`) and grows needs from that day. An old save has no `joined_day`; the load then sets it to the day the save was made, so old residents do not gain every new need at once.
+- Wants and money: the share of houses with full wants scales rent. Rent is 1 money per employed resident, times that share; with no house served there is no rent. Happiness goes up 0.5 when every house is served, down 1.0 when none is served, and down 0.1 when only some are served.
+
 ## 6. Buildings (Micro Sims)
 
 ### Classification
