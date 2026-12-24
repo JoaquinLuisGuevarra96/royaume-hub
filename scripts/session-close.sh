@@ -69,7 +69,15 @@ if git log --format='%B' "$base..HEAD" | grep -Eiq 'co-authored-by|generated (wi
 else pass "no attribution trailers"; fi
 
 # 6. Version and release notes
-if grep -rqs 'release-please' .github/workflows release-please-config.json .release-please-manifest.json 2>/dev/null; then
+# Repos that are not released (no version file and no release-please config) have
+# no version to bump; skip this check for them.
+has_version_file=0
+if ls 2>/dev/null | grep -Eq "$VERSION_FILES"; then has_version_file=1; fi
+has_release_please=0
+if grep -rqs 'release-please' .github/workflows release-please-config.json .release-please-manifest.json 2>/dev/null; then has_release_please=1; fi
+if [ "$has_version_file" -eq 0 ] && [ "$has_release_please" -eq 0 ]; then
+  pass "repo is not released; no version or release-notes check"
+elif [ "$has_release_please" -eq 1 ]; then
   if git diff --name-only "$base...HEAD" | grep -qx 'CHANGELOG.md'; then
     fail "CHANGELOG.md is owned by release-please; do not edit it in a session"
   else pass "version and changelog left to release-please"; fi
