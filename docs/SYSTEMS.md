@@ -216,7 +216,7 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 
 Developer-only tools, not shown to the player by default (Phase 12, T-020):
 
-- Debug mode (F1): toggles an overlay label showing grid, building, passerby, population, money, research, and caravan state.
+- Debug mode (F1): toggles an overlay label showing grid, building, passerby, population, money, research, caravan and cart state. It also draws the road path from the hovered building to its supplier for each good it uses (yellow) and every live cart route (cyan). With F1 off, no line is drawn (T-089).
 - Dashboard (F2): panel with live money, income, passerbys, and population.
 - God mode (F3): when on, building placement is free (no cost deducted). Grant 1000 money with F4 while god mode is on.
 - Developer state is runtime-only and is not persisted in saves.
