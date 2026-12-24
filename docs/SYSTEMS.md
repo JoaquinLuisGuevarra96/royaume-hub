@@ -13,6 +13,7 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 ## 2. Time System
 
 - Real-time with pause and speed (1x, 2x, 4x). T-049: speed scales the whole simulation: clock, passerby and resident walking, and passerby spawning. Pause stops them.
+- T-066 pause-and-plan: while paused the top bar shows `PAUSED - Speed: 1x`; placement and planning still work; unpausing resumes the same state. No construction timers exist yet.
 - One in-game hour = one real minute. One in-game day = 24 real minutes.
 - Day and night cycle. Some businesses close at night.
 - Seasons deferred to a later update.

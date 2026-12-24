@@ -173,6 +173,14 @@ Append one entry per session. Keep each entry short.
   Rework rounds: 0
   Notes: first run passed all new smoke checks. Trade panel exposed existing market and caravan functions that had no player UI. Leftovers: royaume-game PR #19 open and conflicting; royaume-hub local main has an unpushed AGENTS.md shrink commit not pushed.
 
+- Date: 2026-12-24
+  Branch / PR: feat/pause-and-plan-mode (#43, royaume-game); docs/t066-pause-and-plan-close (royaume-hub)
+  Tasks: T-066 pause-and-plan mode
+  Smoke: SMOKE PASS (T-066 AC-1, all existing markers)
+  Perf: 1.4464 ms (1 run; limit 5.0 ms)
+  Rework rounds: 0
+  Notes: smallest change: clear PAUSED top-bar label plus smoke checks; pause behavior, placement while paused, resume and Help listing already existed. CI checks passed and session-merge merged. Leftover: royaume-hub PR #39 (H2 protected AGENTS.md) waits for Director merge.
+
 ## Evaluation (2026-12-21)
 
 Trigger met: 10 logged sessions after the baseline entry (2026-12-20 cleanup).

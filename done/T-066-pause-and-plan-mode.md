@@ -1,7 +1,9 @@
 # T-066: Pause-and-plan mode
 
 Priority: medium
-Status: backlog
+Status: done
+
+Built 2026-12-24 in `royaume-game` on `feat/pause-and-plan-mode` (PR #43, squash `c9936a6`).
 
 ## Goal
 
@@ -15,18 +17,20 @@ Let the player pause time and place or plan buildings without the simulation run
 
 ## Acceptance criteria
 
-- [ ] Pause stops the clock, passerbys, residents, spawning, and business ticks.
-- [ ] Placement and planning work while paused.
-- [ ] A clear "PAUSED" state is visible.
-- [ ] If construction timers exist, paused buildings do not progress.
-- [ ] Unpausing resumes all systems in the same state.
-- [ ] The pause shortcut is documented in Help (F10).
+- [x] Pause stops the clock, passerbys, residents, spawning, and business ticks.
+- [x] Placement and planning work while paused.
+- [x] A clear "PAUSED" state is visible.
+- [x] If construction timers exist, paused buildings do not progress. (No construction timers exist today.)
+- [x] Unpausing resumes all systems in the same state.
+- [x] The pause shortcut is documented in Help (F10).
 
 ## Verify
 
 - Manual or smoke: pause, place a building, and confirm no money or stock changes until unpause.
+- Smoke: `T-066 AC-1 PASS`.
 
 ## Notes
 
 - Ties into a future construction update.
 - Keep the existing pause shortcut (P or Space).
+- Built: top bar shows `PAUSED - Speed: 1x` while paused (ui_shell.gd). Pause already stopped the clock, passerbys, residents, spawning and business ticks; placement already worked while paused; Help already listed `Pause: P or Space`. Added T-066 smoke checks for all of these. Manual play check pending.

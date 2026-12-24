@@ -6,6 +6,7 @@ Run these by hand before a release. Check each box.
 
 - [ ] Place an inn; passerbys arrive and income increases.
 - [ ] Pause and speed controls work (1x, 2x, 4x); passers and spawning also speed up.
+- [ ] While paused, the top bar reads PAUSED, placing a building still works, and no money or stock changes until unpause.
 - [ ] Q/E turn the view in 45 degree steps.
 - [ ] Save, reload, and see the inn still there.
 - [ ] Demolish a building from its info panel (hover, Demolish, confirm); coins go up by half the build cost, the tile is free, and the building is gone after save and load.

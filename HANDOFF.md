@@ -18,6 +18,7 @@ At session start, give the Director a short project state summary before the age
 - T-067 demolish buildings (PR #39, squash-merged 94ba71b): hover info panel has Demolish; first click arms, second confirms; instant; 50% refund as income; per-building state cleaned; tile free.
 - T-068 daily event log (PR #39, squash-merged 94ba71b): F9 scrollable panel; one entry per finished day with income, expenses, net and events; saved; old saves load empty.
 - T-086 trade panel (PR #39, squash-merged 94ba71b, new): F6 and Actions button; market buy/sell and caravan import/export; prices, stock, caravan state and refusal reasons.
+- T-066 pause-and-plan mode (royaume-game PR #43, squash 864ea23): top bar shows `PAUSED - Speed: 1x` while paused; pause stops the clock, passers, residents, spawning and business ticks; placement works while paused; unpausing resumes the same state; Help lists `Pause: P or Space`; smoke T-066 AC-1 PASS.
 
 ## Half-finished
 
@@ -51,7 +52,8 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`.
 - Manual check of the T-067 demolish click flow, T-086 trade panel and T-068 event log in a play session.
-- Later: T-065 per-building stock slice 2, T-073 restore camera on load, T-050, T-052 to T-056, T-066.
+- Later: T-065 per-building stock slice 2, T-073 restore camera on load, T-050, T-052 to T-056.
+- Open leftover: royaume-hub PR #39 (docs: shrink AGENTS.md, protected path H2) waits for Director merge.
 
 ## Owner
 
