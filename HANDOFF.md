@@ -26,7 +26,7 @@ At session start, give the Director a short project state summary before the age
 - T-089 developer path overlay (royaume-game PR #47): with F1 on, a yellow line shows the road path from the hovered building to its supplier and cyan lines show live cart routes. Developer-only; no new control. Ticket in `backlog/T-089-debug-path-overlay.md`. Manual play check pending.
 - T-073 restore camera on load (royaume-game PR #49, 4b01fcf): the camera view is saved and restored on load. Ticket in `done/T-073-restore-camera-on-load.md`.
 - T-050 tooltips and icons (royaume-game PRs #51 and #52): HUD and build buttons show tooltips and building icons. Ticket in `done/T-050-visual-readability.md`.
-- T-052 advisor quest first slice (royaume-game PR #53): the advisor shows one short task with a reward. Remaining: tasks scale with town growth.
+- T-052 advisor quest (royaume-game PR #53, then PR #63): the advisor runs a chain of 5 tasks that scale with town growth (one more building per round, 10 more coins per round) and saves its progress as `quest_index`, so a reload does not pay twice. Remaining: the Director's manual check of three tasks in a row.
 - T-053 unmet needs label (royaume-game PR #54): the HUD shows how many houses have unmet needs. Remaining: needs over time, wants affect happiness and income, hover info for a person.
 - T-056 font size toggle (royaume-game PR #55): the player can change the HUD font size. Remaining: colorblind-safe colors, keyboard navigation.
 - UI slices 1 to 3 (royaume-game PRs #56, #57 and #58): collapsible build menu, hover text clamped to the screen and regrouped Actions, and passerbys walk on road centers in all 8 directions.
@@ -63,8 +63,9 @@ Next agenda window: the next 2 to 4 sessions (set 2026-12-22, see TODO.md).
 - T-042 agent performance observation: evaluation done (2026-12-21). Keep logging one entry per session (see research/agent-performance-log.md).
 - Play session 2 notes: `inbox/2026-12-21-play-session-2.md`.
 - Manual check of the T-067 demolish click flow, T-086 trade panel and T-068 event log in a play session.
-- T-052, T-053 and T-056 stay open with their remaining acceptance criteria.
-- No open hub PRs. Game release-please PR #50 (0.4.0) is open and waits for the Director.
+- T-056 stays open with its remaining acceptance criteria (colorblind-safe colors, keyboard navigation).
+- Waiting on the Director: game PRs #62 (T-053 needs over time) and #63 (T-052 quest growth), hub PRs #50 and #51 (their docs and board records), and game release-please PR #50 (0.4.0). After the merges, move T-052 and T-053 to `done/`.
+- Manual checks for the Director: three T-052 tasks in a row, the T-053 hover card after 2 days, and the T-090 buttons.
 
 ## Owner
 
