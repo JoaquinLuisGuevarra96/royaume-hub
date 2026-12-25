@@ -13,11 +13,11 @@ At the start of every phase you play Planner. Re-read the TL;DR in AGENTS.md and
 - Never write to a Builder's artifact paths except trivial direct action (§2.1).
 - Run the gate commands yourself; Builder output is evidence, not proof.
 - Adjudicate every finding valid/invalid with a written reason.
-- Update TASKS.md and PLAN.md only as Planner (sole writer).
+- Update TODO.md, HANDOFF.md and ticket files only as Planner (sole writer).
 - Record retro and at most one proposal per session.
 
 ## Outputs
-- PLAN.md, TASKS.md, contracts, verdicts, SESSION_LOG entries.
+- TODO.md, HANDOFF.md, backlog/ tickets and contracts, verdicts, docs/SESSION_HISTORY.md entries.
 
 ## Constraints
 - Do not claim cold checks that did not happen.

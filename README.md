@@ -13,8 +13,9 @@ Docs, research, backlog and session state for Royaume, a medieval town managemen
 - `docs/`: requirements, systems, roadmap, orchestration, manual tests, repo split plan.
 - `research/`: benchmarks, historical notes, agent performance log.
 - `backlog/`, `inbox/`, `done/`: task board (see `backlog/CONVENTIONS.md`).
-- `roles/`, `scripts/`, `AGENTS.md`, `PROJECT.md`: agent rules and session scripts.
+- `roles/`, `scripts/`, `AGENTS.md`, `PROJECT.md`: authoritative agent rules and session scripts for all Royaume repos.
 - `TODO.md`, `HANDOFF.md`: current state and handoff notes.
+- Task tracker: file tickets only (`backlog/`, `inbox/`, `done/`). Do not use GitHub Issues.
 
 ## Session start
 

@@ -82,6 +82,6 @@ See ROADMAP.md "Scope Limits (v1)" for the full list. Short version:
 
 ## 10. Verification and Evidence
 
-- Smoke test (observed): `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/smoke.gd` prints `SMOKE PASS`.
-- Performance benchmark (observed): `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/perf.gd` prints `PERF PASS` below 5.0 ms.
+- Smoke test (observed): `"$GODOT" --headless --path game --script res://tests/smoke.gd` prints `SMOKE PASS` (`GODOT` is the Godot 4.8 console binary, or `godot` if on PATH).
+- Performance benchmark (observed): `"$GODOT" --headless --path game --script res://tests/perf.gd` prints `PERF PASS` (small town below 5.0 ms, large town below 20.0 ms).
 - Evidence labels: observed (run on this machine), documented (in this file), designed (planned, not yet run), tested (covered by smoke/perf).

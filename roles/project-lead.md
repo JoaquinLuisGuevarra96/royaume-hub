@@ -3,7 +3,7 @@
 Hat worn during Design (Phase 2) and Evaluation (Phase 5).
 
 ## Checklist (Design)
-- Write the docs/design.md section: interfaces, data, security, test strategy, rollback.
+- Write the design section in the hub docs/ (for example docs/SYSTEMS.md): interfaces, data, security, test strategy, rollback.
 - Every in-scope requirement has a design home; open decisions have owners.
 
 ## Checklist (Evaluation)
