@@ -32,5 +32,10 @@ Let each building keep its own stock of goods instead of one town-wide stock.
 
 - Depends on T-047 feedback.
 - Start after the core loop feels stable.
-- Design decision: no shared town fallback pool. Per-building stock is the only stock. The town total (`get_good_stock`) is the sum of building stocks for HUD, alerts and consumption. Old saves with `town_goods` convert on load.
-- Related: T-047, T-050.
+- Design decision: no shared town fallback pool. Per-building stock is the only stock. The town total (`get_good_stock`) is the sum of building stocks for HUD and alerts only. Old saves with `town_goods` convert on load.
+- Model resolved 2026-12-25 (royaume-game PR #66):
+  - Houses haul grain as food when no building holds food; grain in the larder counts as food.
+  - Market purchases land in a market building with room; with no market or no room the purchase is refused and takes no money. The market trade stock pool is separate and only serves trade.
+  - Visits use only the visited inn or tavern's own stock (no instant pull from other buildings). Inns and taverns refill by cart on the consumption tick (target 8 ale and 8 food; a tavern also keeps 4 grain).
+  - Smoke check `T-093 AC-1 PASS` covers the grain cart to a house, the house eating grain, the market purchase destination and refusal, and local-only visits.
+- Related: T-047, T-050, T-087, T-088, T-093.

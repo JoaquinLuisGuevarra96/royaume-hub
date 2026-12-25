@@ -21,9 +21,11 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 ## 3. Resources
 
 - v1 good registry (T-030): five goods are data in main.gd (GOODS): grain, ale, food, ore and tools. Each good has a name, a base price and a category.
-- Per-building stock (T-065): each building keeps its own stock in `building_stock` (cell -> good -> amount, cap GOOD_STOCK_CAP per building). There is no separate town-wide stock pool or fallback: the town total is the sum of building stocks (`get_good_stock`), used for the HUD, alerts and resident consumption. Production and visits pull goods from the nearest building with stock. Warnings fire per building when an input is empty or an output is full. Save/load persist `building_stock`; old saves with `town_goods` are converted on load.
-- House larder and restock by cart (T-088): each house keeps a small larder (`building_stock`, target 4 ale and 4 food). Residents eat from their own house larder every consumption tick; a cart refills it from the nearest road-reachable building. A house is never a supplier: other buildings and inn visits cannot take from a larder. The player restock action now charges the fee at once and sends carts from the nearest market with a road path to the inn; with no market, or no road, the action is refused and no money is taken.
-- Local goods movement (T-087): a business takes an input by cart. It orders a haul, the load leaves the source at once, and the goods arrive when the cart reaches the building. The business stays idle until then. A cart moves at 2 cells per second and carries up to 4 units. A road path needs a clear column to the main road at both ends; with no path there is no cart, no stock change, and the building shows "no road to <good>". At most 12 carts. Carts stop when the game is paused, are saved in flight, and are dropped when a building at either end is demolished. Resident consumption, player restock and market buy/sell still use the town total at once.
+- Stock model (T-065, resolved 2026-12-25): per-building stock only. Each building keeps its own stock in `building_stock` (cell -> good -> amount, cap GOOD_STOCK_CAP per building). There is no shared town pool and no fallback. The town total (`get_good_stock`) is only a derived sum for the HUD and alerts. Goods move between buildings only by cart (T-087), except the market trade stock pool (section 16) and money. Warnings fire per building when an input is empty or an output is full. Save/load persist `building_stock`; old saves with `town_goods` are converted on load.
+- House larder and restock by cart (T-088): each house keeps a small larder (`building_stock`, target 4 ale and 4 food). Residents eat from their own house larder every consumption tick. A cart refills it from the nearest road-reachable building; food counts grain in the larder, and the cart hauls grain when no building holds food. A house is never a supplier: other buildings and visits cannot take from a larder. The player restock action charges the fee at once and sends carts from the nearest market with a road path to the inn; with no market, or no road, the action is refused and no money is taken.
+- Local goods movement (T-087): a business takes an input by cart. It orders a haul, the load leaves the source at once, and the goods arrive when the cart reaches the building. The business stays idle until then. A cart moves at 2 cells per second and carries up to 4 units. A road path needs a clear column to the main road at both ends; with no path there is no cart, no stock change, and the building shows "no road to <good>". At most 12 carts. Carts stop when the game is paused, are saved in flight, and are dropped when a building at either end is demolished.
+- Visits (resolved 2026-12-25): a visit uses only the visited inn or tavern's own stock at that moment (no instant pull from other buildings). Inns and taverns refill by cart on the consumption tick, to a target of 8 ale and 8 food (a tavern also keeps 4 grain for the farm bonus). Without stock, a visit gives base income only.
+- Market purchases (resolved 2026-12-25): bought ale or food lands in the stock of a market building with room for the whole amount (lowest cell first). With no market, or no room, the purchase is refused and no money is taken. Selling removes the good from building stock and adds it to market trade stock.
 - Ore and tools are registry-only in v1: no building makes or buys them yet. Tools need the blacksmith and a buyer, both deferred.
 
 ### Raw (Goods, Not Living Things)
@@ -77,7 +79,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 - The player can import (buy from caravan) and export (sell to caravan).
 - Profit = outside price vs listing price.
 - Trade routes unlock with technology and reputation.
-- v1 (T-019): outside (caravan) prices are ale buy 3 / sell 6 and food buy 2 / sell 5 money per unit. Import and export require a present caravan. A caravan arrives every 60 seconds of game time and stays for 15 seconds (caravan_present). Import (import_ale, import_food) moves stock from caravan into market stock and costs money at the outside buy price. Export (export_ale, export_food) moves stock from market stock to the caravan and grants money at the outside sell price. Market stock is shared aggregate stock.
+- v1 (T-019): outside (caravan) prices are ale buy 3 / sell 6 and food buy 2 / sell 5 money per unit. Import and export require a present caravan. A caravan arrives every 60 seconds of game time and stays for 15 seconds (caravan_present). Import (import_ale, import_food) moves stock from caravan into market trade stock and costs money at the outside buy price. Export (export_ale, export_food) moves stock from market trade stock to the caravan and grants money at the outside sell price. Market trade stock is an aggregate pool for trade; it is not building stock and not a town goods pool.
 - Market days (v1): every 7 in-game days is a market day. On a market day the passerby spawn interval is halved and a flat stall fee of 10 money is collected once. Market day state is derived from the in-game day number (is_market_day).
 - Trade panel (T-086): key F6 or the Actions button opens a panel with market stock, town stock, prices, caravan state, and buttons for market buy/sell of ale and food and caravan import/export. A failed action shows a short reason. Prices and rules are unchanged.
 
@@ -308,16 +310,17 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 
 - Needs: food (bread) and drink (ale). A consumer is fully served only when both are in stock.
 - Wants: a better drink (ale) or a better meal.
-- Effect on a visit: with both ale and food in stock the inn or tavern grants its full stock bonus and town happiness rises; with one in stock it grants a partial bonus; with none it grants base income only and town happiness falls.
+- Effect on a visit: with both ale and food in the visited building's own stock it grants its full stock bonus and town happiness rises; with one in stock it grants a partial bonus; with none it grants base income only and town happiness falls. A visit never pulls goods from other buildings; carts refill the inn or tavern.
 - Needs and wants are aggregate in v1; per-consumer tracking is deferred.
 
 ## 16. Market (v1)
 
 - Market building (cost 150). Grants a small fee per passerby visit.
 - Internal prices: buy ale 4, buy food 3, sell ale 2, sell food 1 (money per unit).
-- Market stock pool (aggregate ale and food) separate from the town stock.
+- Market trade stock pool (aggregate ale and food) is separate from building stock and is not a town goods pool. It holds goods for caravan import and export and is what a market purchase draws from.
 - Caravans supply the market: every 30 seconds of game time, 5 ale and 5 food are added.
-- Buy and sell methods move stock between market and inn and adjust money.
+- Buy moves stock from the market trade pool into a market building's own stock; sell removes the good from building stock and adds it to the market trade pool. Both adjust money.
+- With no market building, or no room for the whole purchase, a buy is refused and takes no money (T-093).
 - Prices are fixed in v1; supply and demand adjustment is deferred.
 
 ## 17. Farm (v1)
@@ -325,7 +328,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Farm building (cost 70). Key G places a farm.
 - The farm runs on the generic business tick (see below). Every 60 seconds of game time each farm adds 5 grain to its own building stock. The agriculture techs raise the amount and shorten the interval.
 - Grain counts as food in consumption: residents draw ale and food from building stocks (the town total) and use grain when food runs out. Farms thus affect happiness and reduce market dependence.
-- Grain lives in farm stock (T-065). Breweries and taverns pull grain from the nearest building with stock.
+- Grain lives in farm stock (T-065). A brewery takes grain by cart. Houses haul grain as food when no building holds food. A tavern keeps its own grain stock, hauled by cart, for the farm visit bonus.
 - Farms count as businesses for employment (4 residents per farm).
 - Production chains (v1): farms can sell produce into market food stock (sell_produce) for money; tavern visits grant a small bonus when farm stock is above zero.
 
