@@ -27,7 +27,7 @@ Date: 2026-12-17. Subject: real medieval data to ground the systems of "royaume"
 
 ## 2. Population and urbanization
 
-- **Europe: ~14 million (600) to ~74 million (1300)** (Western Civilization text). Another estimate: ~30 million (1000) to ~100 million (1300) (Colorado Pressbooks). Both are estimates; use 14M->74M as in REQUIREMENTS.md.
+- **Europe: ~14 million (600) to ~74 million (1300)** (Western Civilization text; the 600 CE baseline predates the c. 1000-1300 setting). Another estimate: ~30 million (1000) to ~100 million (1300) (Colorado Pressbooks). Both are estimates; use 14M->74M as in REQUIREMENTS.md.
 - **Urban share:** ~10% of population in towns in Domesday England (c. 1086); ~2% Scandinavia to ~15% Italy in 1050. Proportions roughly doubled by 1300. Source: Wickham.
 - **City sizes (c. 1300):** Venice, Milan, Florence at least 100,000; Genoa, Bologna ~80,000; 20 other cities in their environs over 20,000. Source: Blockmans, *Urbanisation in the European Middle Ages*.
 - **England (c. 1300):** London 80,000-100,000 (revised up from 50,000); Norwich, York, Bristol, Newcastle ~20,000+. Source: History Today.
@@ -78,7 +78,7 @@ Game mapping: population attributes (skills); business buildings; guilds as tech
 - **Market square:** central public space; market held there.
 - **Walls:** stone walls with gates; Cologne extended walls repeatedly. Source: Stanford.
 - **Key structures:** church/parish, market hall, town hall, courthouse, counting house, tavern/inn, mills, wells, granaries, warehouses.
-- **Mills:** watermills and windmills; by Domesday, ~6,500 mills in England. Source: Wikipedia medieval technology.
+- **Mills:** watermills and windmills; Domesday Book records 5,624-6,082 mills in England (often rounded to "over 6,000"), while ~6,500 or more is a later 14th-century figure. Source: Wikipedia medieval technology; Holt, *Technology and Resource Use in Medieval Europe*.
 - **Roads:** dirt and stone; main road draws passerbys (game design).
 - **Density:** Cheapside in London had flats (high density). Source: History Today.
 
@@ -112,7 +112,7 @@ Game mapping: housing affects happiness; needs (food, shelter, warmth, rest); sa
 - **Price regulation:** councils set prices, weights, measures; assize of bread and ale; grain prices set at market open and binding for the day. Source: Shaping Medieval Markets, Davis.
 - **Outsiders:** could sell on market days. Source: REQUIREMENTS.md.
 - **Fraud punished.** Source: REQUIREMENTS.md.
-- **Scale:** England and Wales: 2,252 places with market/fair; 2,464 markets; 2,767 fairs by 1516. Source: Gazetteer.
+- **Scale:** England: 2,252 places with market/fair, 2,464 markets, 2,767 fairs; Wales adds 141 places, 138 markets, 166 fairs (by 1516). Source: Gazetteer.
 
 Game mapping: market days system; stall fees; grouping; price ceilings/floors (politics); market price vs listing price.
 
@@ -143,7 +143,7 @@ Game mapping: external economy; caravans; import/export; trade routes; goods lis
 - **Credit:** essential for trade; wool/cloth trades depended on credit from before clip to export. Source: Brill credit.
 - **Prices (1390s, Earl of Derby's accounts):** ale 3/4d-1d/gallon; Bordeaux wine 3d-4d/gallon; bacon 15d/side; chicken 2d each; fresh cod 20d each; sugar loaf 18d/lb; apples 7d/100; eggs 33d/425; furred gown 5s 4d. Source: HistoryExtra.
 - **Other prices (14th c. England):** wine cheapest 3d-4d/gal, best 8d-10d/gal; ale good 1.5d/gal, medium 1d, poor .75d; cow 9s 5d; ox 13s; sheep 1s 5d; pig 2-3s. Source: medieval price lists (Goucher, MsEffie).
-- **Wages:** varied; Statute of Labourers (1351) tried to fix wages post-plague; carpenters 4d/day by 1360s (vs 3d prescribed). Source: Munro.
+- **Wages:** varied; Statute of Labourers (1351) listed 2d/day for carpenters, 3d for other masons, 4d for master masons; the pre-plague customary rate was about 3d; Munro dates constant 4d carpenters' wages from the 1370s. Source: Munro.
 - **Horse prices:** 10-20s draught horse; doubled 1210-1310. Source: medieval price list.
 
 Game mapping: money in pounds/shillings/pence (or abstracted); prices as base values scaled; credit/loans via counting house; tech "Trade: ledgers, banking, contracts".
@@ -182,7 +182,7 @@ Game mapping: church building (later); faith value; feast/fast days could affect
 ## 12. Technology and infrastructure
 
 - **Agriculture tech:** heavy plow, three-field, horse collar, horseshoes. Source: multiple.
-- **Mills:** watermills (from Roman era, expanded 11th-13th c.); windmills (post mill by 1137 in England; tower mill 13th c.). Used for grain, fulling, iron forging, sawing. Domesday: ~6,500 mills in England. Source: Historic England, Wikipedia.
+- **Mills:** watermills (from Roman era, expanded 11th-13th c.); windmills (post mill by 1137 in England; tower mill 13th c.). Used for grain, fulling, iron forging, sawing. Domesday: 5,624-6,082 mills in England; ~6,500 or more is a later 14th-century figure. Source: Historic England, Wikipedia, Holt 2021.
 - **Construction:** stone buildings, Gothic architecture, walls, bridges. Source: Wikipedia.
 - **Metallurgy:** iron tools, weapons; coal used in smelting from 13th c.; cast iron technique discovered. Source: PSU timeline.
 - **Transport:** roads, rivers, sea; carts, pack animals. Source: general.
