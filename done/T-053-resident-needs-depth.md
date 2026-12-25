@@ -1,7 +1,7 @@
 # T-053: Resident needs and wants depth
 
 Priority: medium
-Status: backlog
+Status: done (2026-12-25)
 
 ## Goal
 

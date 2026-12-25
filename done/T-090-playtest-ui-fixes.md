@@ -1,7 +1,7 @@
 # T-090: Playtest UI fixes
 
 Priority: high
-Status: done (2026-12-24)
+Status: done (2026-12-24, merged in royaume-game PR #61)
 
 ## Goal
 
