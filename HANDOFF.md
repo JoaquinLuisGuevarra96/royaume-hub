@@ -10,8 +10,9 @@ Last updated: 2026-12-25.
 
 - Game version: 0.4.0 in `royaume-game` (release PR #50 merged 2026-12-25).
 - Open PRs: none in `royaume-game` or `royaume-hub`.
-- Main game commit at release: 98b8ca4 (release 0.4.0); last feature commits: 07ffa4b (T-053), 0c437f0 (T-052).
-- Smoke and perf: PASS on the merged branches (T-052 perf 2.65 ms, T-053 perf 3.24 ms, limit 5.0 ms).
+- Recent game fixes on main: input keys moved off WASD (T-091, PR #64); stock model and goods routing resolved (T-093, PR #66).
+- Stock model: per-building stock only, no shared town pool. Houses haul grain as food. Market buys land in a market building. Visits use only the visited building's stock, refilled by cart. Details in `docs/SYSTEMS.md` sections 3, 15 and 16 and in `done/T-065-per-building-stock.md`.
+- Smoke and perf: PASS (T-093 and all markers, 2026-12-25).
 - History: full session log is in `docs/SESSION_HISTORY.md`.
 
 ## Recently moved to done/
@@ -34,10 +35,11 @@ Last updated: 2026-12-25.
 - T-070: visual check of the 3D scene and accept/reject of `docs/THREE_D_GAMESPACE.md`.
 - T-056: font toggle; colorblind colors and keyboard navigation are still open.
 - T-075 micro view, T-067 demolish, T-086 trade panel, T-068 event log, T-065 per-building stock, T-087/T-088 cart play.
+- Stock model: place a farm, a house and an inn with no market and let the carts run; buy ale at a market and check it lands in the market building; check a visit to an empty inn gives base income only.
 
 ## Next
 
 - Run one focused playtest and record pass/fail for the pending manual checks.
 - Next candidate slice: T-056 colorblind-safe colors or keyboard navigation.
-- `docs/EVALUATION_AND_PLAN.md` lists the next priorities (input key collisions, stale tiles on load, food/goods routing, save safety, doc truth pass).
+- `docs/EVALUATION_AND_PLAN.md` lists the next priorities (stale tiles on load, save safety, doc truth pass; input key collisions and goods routing are now done).
 - T-040 (Windows packaging) stays parked until the Director says the game is playable.
