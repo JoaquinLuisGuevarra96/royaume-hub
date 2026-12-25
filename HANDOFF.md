@@ -26,7 +26,7 @@ Last updated: 2026-12-25.
 ## Open work
 
 - `backlog/`: T-040 (parked), T-042 (ongoing log), T-054, T-055, T-056 (colorblind colors, keyboard navigation), T-070 (3D design note waits for Director accept/reject).
-  - Playtest defects from 2026-12-25 still need backlog tickets: buildings on roads, resident/passerby visibility, caravan entity visibility, hover-tooltip actions, micro view features.
+  - Playtest defects from 2026-12-25 are filed as T-101 to T-105: T-101 (buildings on roads), T-102 (passerby/resident visibility), T-103 (caravan entity invisible), T-104 (hover-tooltip actions inaccessible), T-105 (micro view lacks features).
 - Design notes in `docs/`: `SYSTEMS.md`, `REQUIREMENTS.md`, `ROADMAP.md`, `ORCHESTRATION.md`, `MACRO_MICRO_VIEW.md`, `THREE_D_GAMESPACE.md`, `manual-tests.md`, `EVALUATION_AND_PLAN.md` (untracked local file, not committed).
 
 ## Playtest record
