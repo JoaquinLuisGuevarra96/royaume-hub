@@ -20,22 +20,45 @@ Last updated: 2026-12-25.
 - T-052 advisor and quest system: `done/T-052-advisor-quest-system.md` (royaume-game PR #63, hub PR #51).
 - T-053 resident needs and wants depth: `done/T-053-resident-needs-depth.md` (royaume-game PRs #54, #59, #60, #62; hub PR #50).
 - T-090 playtest UI fixes: `done/T-090-playtest-ui-fixes.md` (royaume-game PR #61).
+- T-088 cart rule for resident consumption and player restock: `done/T-088-cart-consumption-restock.md` (playtest pass 2026-12-25).
+- T-089 developer path overlay: `done/T-089-debug-path-overlay.md` (playtest pass 2026-12-25).
 
 ## Open work
 
-- `backlog/`: T-040 (parked), T-042 (ongoing log), T-054, T-055, T-056 (colorblind colors, keyboard navigation), T-070 (3D design note waits for Director accept/reject), T-087, T-088, T-089.
-  - T-087, T-088 and T-089 are merged in the game but still sit in `backlog/`; move them to `done/` after a manual play check.
+- `backlog/`: T-040 (parked), T-042 (ongoing log), T-054, T-055, T-056 (colorblind colors, keyboard navigation), T-070 (3D design note waits for Director accept/reject).
+  - Playtest defects from 2026-12-25 are filed as T-101 to T-105: T-101 (buildings on roads), T-102 (passerby/resident visibility), T-103 (caravan entity invisible), T-104 (hover-tooltip actions inaccessible), T-105 (micro view lacks features).
 - Design notes in `docs/`: `SYSTEMS.md`, `REQUIREMENTS.md`, `ROADMAP.md`, `ORCHESTRATION.md`, `MACRO_MICRO_VIEW.md`, `THREE_D_GAMESPACE.md`, `manual-tests.md`, `EVALUATION_AND_PLAN.md` (untracked local file, not committed).
 
-## Pending manual checks for the Director
+## Playtest record
 
-- T-052: complete three advisor tasks in a row.
-- T-053: hover card after 2 days in town; new needs show as met or miss.
-- T-090: the Show/Hide Build Menu, Font and Restock Inn buttons.
-- T-070: visual check of the 3D scene and accept/reject of `docs/THREE_D_GAMESPACE.md`.
-- T-056: font toggle; colorblind colors and keyboard navigation are still open.
-- T-075 micro view, T-067 demolish, T-086 trade panel, T-068 event log, T-065 per-building stock, T-087/T-088 cart play.
-- Stock model: place a farm, a house and an inn with no market and let the carts run; buy ale at a market and check it lands in the market building; check a visit to an empty inn gives base income only.
+- Date: 2026-12-25. Build: commit `3c704e9` in `royaume-game` (`feat/merge-refactor-and-a11y`).
+- Overall: meets playtest requirements. Several defects and one design revamp note remain (see below).
+- T-052: PASS (three advisor tasks in a row).
+- T-053: PASS (hover card after 2 days in town shows new needs as met or miss).
+- T-090: PASS (Show/Hide Build Menu, Font and Restock Inn buttons work).
+- T-070: PASS for the visual check. Director accept/reject of `docs/THREE_D_GAMESPACE.md` is still open.
+- T-056: FAIL. The colorblind feature does not work. The font toggle works. Keyboard navigation is still open.
+- T-075: PASS (micro view enters and functions), but it lacks its actual features.
+- T-067: FAIL. Demolish is in the hover tooltip, which closes when the mouse leaves the building, so the action is hard to reach.
+- T-086: PASS (trade panel).
+- T-068: PASS (daily event log).
+- T-065: PASS (per-building stock).
+- T-087 / T-088: PASS (cart play).
+- T-089: PASS (developer path overlay).
+- Stock model: PASS (farm, house and inn with no market; carts run; market buy lands in the market building; empty inn visit gives base income only).
+
+### Defects found (2026-12-25, `3c704e9`)
+
+- Buildings can be placed on roads. They should not.
+- Passerbys and residents are transient: passerbys vanish after they leave the screen or enter a building. Residents are not seen walking around town at all.
+- The colorblind feature does not work (T-056).
+- Building-specific actions stay in the hover tooltip (for example Demolish and Restock Inn) and become inaccessible when the mouse moves away. Move them to the micro view.
+- Micro view enters and functions, but has no actual features yet.
+- The caravan entity does not show itself in the world.
+
+### Design note
+
+- Building-specific actions in the micro view are tolerable for dev work now, but need a design revamp later.
 
 ## Next
 

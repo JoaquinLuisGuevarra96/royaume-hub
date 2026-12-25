@@ -1,7 +1,7 @@
 # T-089: Developer path overlay
 
 Priority: low
-Status: active (built 2026-12-24)
+Status: done (2026-12-25, playtest pass)
 
 ## Goal
 

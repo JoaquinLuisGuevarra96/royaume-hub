@@ -1,7 +1,7 @@
 # T-088: Cart rule for resident consumption and player restock
 
 Priority: high
-Status: active (built with T-087 follow-up, 2026-12-24)
+Status: done (2026-12-25, playtest pass)
 
 ## Goal
 

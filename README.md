@@ -29,4 +29,4 @@ Run in the `royaume-game` repo: smoke test prints `SMOKE PASS`; performance benc
 
 ## License
 
-Not specified yet.
+Licensed under the PolyForm Noncommercial License 1.0.0 (see `LICENSE`).
