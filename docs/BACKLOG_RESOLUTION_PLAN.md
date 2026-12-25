@@ -54,5 +54,5 @@ Scope: open tickets in `royaume-hub/backlog/` plus proposed new tickets from `do
 ## Notes
 
 - gdlint stays non-blocking until P1 cleanup lands.
-- Market legacy pools resolved: documented as the caravan trade ledger (market_ale_stock / market_food_stock), not per-building stock. See SYSTEMS.md section 16.
+- Market legacy pools resolved: renamed to caravan_ale_stock / caravan_food_stock (caravan trade ledger), not per-building stock. See SYSTEMS.md section 16.
 - 12 files in done/ still have unchecked criteria; reconcile during the manual playtest.
