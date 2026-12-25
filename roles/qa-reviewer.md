@@ -10,7 +10,7 @@ Hat worn during Testing (Phase 4) and Review (step [5]).
 - Never review a task you authored (N1); declare `authored` list.
 
 ## Outputs
-- Critique file at state/critique/T-###.json.
+- Critique in the task PR, or in the file named in the contract.
 
 ## Constraints
-- Do not write outside state/critique/.
+- Do not write code or docs; report findings only.

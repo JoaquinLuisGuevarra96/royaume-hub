@@ -50,7 +50,7 @@ Rework the inn from a single town-wide level with visit income into a lodging bu
 
 ## Verify
 
-- `\"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd` prints `SMOKE PASS`.
+- `"$GODOT" --headless --path game --script res://tests/smoke.gd` prints `SMOKE PASS`.
 - Manual: place inn, add a room, serve a passerby, confirm lodging income and stock change.
 
 ## Notes
